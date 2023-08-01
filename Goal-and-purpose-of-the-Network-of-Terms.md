@@ -4,4 +4,6 @@ The Network of Terms uses realtime federation technology (based on the [Comunica
 
 The Network of Terms requires terminology sources to be publicly available through a [SPARQL](https://www.w3.org/TR/sparql11-overview/) endpoint. The query results are mapped to [SKOS](https://www.w3.org/2004/02/skos/) properties using SPARQL CONSTRUCT queries. The main goal of the software is to provide an API that can be reused in other systems to gain easy access to external terminology sources without the burden of maintaining individual connections to all the sources.   
 
+The picture below shows an overview of the main data flow. 
+
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/ffa94f4d-6e86-431d-88bc-836b50e21ff4)
