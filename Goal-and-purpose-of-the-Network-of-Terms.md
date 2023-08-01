@@ -2,5 +2,6 @@ The Network of Terms is developed as a simple search api to query one or more te
 
 The Network of Terms uses realtime federation technology (based on the [Comunica Framework](https://comunica.dev/)) to query a selection of sources. It harmonizes and integrates the results in an ordered result list made available through a [GraphQL](https://graphql.org/) API. The querying and collection of data always takes place in realtime, no data is collected in advance. 
 
-The Network of Terms requires terminology sources to be publicly available through a [SPARQL](https://www.w3.org/TR/sparql11-overview/) endpoint. The query results are mapped to [SKOS](https://www.w3.org/2004/02/skos/) properties using SPARQL CONSTRUCT queries.   
+The Network of Terms requires terminology sources to be publicly available through a [SPARQL](https://www.w3.org/TR/sparql11-overview/) endpoint. The query results are mapped to [SKOS](https://www.w3.org/2004/02/skos/) properties using SPARQL CONSTRUCT queries. The main goal of the software is to provide an API that can be reused in other systems to gain easy access to external terminology sources without the burden of maintaining individual connections to all the sources.   
 
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/ffa94f4d-6e86-431d-88bc-836b50e21ff4)
