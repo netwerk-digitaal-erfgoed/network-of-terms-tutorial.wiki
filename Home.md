@@ -2,7 +2,7 @@
 
 This tutorial covers the following topics:
 
-* goal and purpose of the Network of Terms
+* [goal and purpose of the Network of Terms](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/wiki/Goal-and-purpose-of-the-Network-of-Terms)
 * a walk through the basic functionality
 * installing the Network of Terms locally
 * an introduction to the catalog
