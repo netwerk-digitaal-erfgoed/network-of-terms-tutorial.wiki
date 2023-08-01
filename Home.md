@@ -3,7 +3,7 @@
 This tutorial covers the following topics:
 
 * goal and purpose of the Network of Terms
-* a walk through the basic functions
+* a walk through the basic functionality
 * installing the Network of Terms locally
 * an introduction to the catalog
 * modifying existing queries
