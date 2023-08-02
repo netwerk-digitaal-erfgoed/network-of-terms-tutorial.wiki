@@ -16,4 +16,5 @@ It is possible to use wildcards, special tokens and boolean operators but be car
 In order to get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available.
 
 All search or lookup queries require a URI of one or more sources to query. To find source URI you can run a simple query like this:
+
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/d9ff5bd6-39bb-4da5-bef8-cd154dc872ae)
