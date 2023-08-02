@@ -1,6 +1,4 @@
-### Welcome to this tutorial for learning more about the functionality and use of the Network of Terms. 
-
-This tutorial covers the following topics:
+Welcome to this tutorial for learning more about the functionality and use of the Network of Terms. This tutorial covers the following topics:
 
 * [goal and purpose of the Network of Terms](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/wiki/Goal-and-purpose-of-the-Network-of-Terms)
 * a walk through the basic functionality
