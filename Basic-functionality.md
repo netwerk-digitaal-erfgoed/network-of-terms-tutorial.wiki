@@ -4,4 +4,8 @@ The core feature of the Network of Terms is providing an GraphQL API that can be
 
 The demonstrator can be found at official [Network of Terms](https://termennetwerk.netwerkdigitaalerfgoed.nl/) home page.
 The home page in available in Dutch and English and the FAQ pages provide detailed information geared at different audiences. Note that the language support is still limited to the primary language that is configured in the catalog, dynamically switching between languages for searching is not yet supported. 
-  
+
+An example of basic search query:
+
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/7360d86b-7725-4042-b702-91195261f20a)
+   
