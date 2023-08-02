@@ -6,4 +6,5 @@ The Network of Terms requires terminology sources to be publicly available throu
 
 The picture below shows an overview of the main data flow. 
 
-![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/ffa94f4d-6e86-431d-88bc-836b50e21ff4)
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/1956c832-9979-4038-86ba-8cea53097368)
+
