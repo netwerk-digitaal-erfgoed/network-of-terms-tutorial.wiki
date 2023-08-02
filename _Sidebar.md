@@ -1,3 +1,3 @@
-* [Home](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/wiki/Home-title)
+* [Home](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/wiki/HomeTest)
 
 * [Goal and purpose](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/wiki/Goal-and-purpose-of-the-Network-of-Terms)
