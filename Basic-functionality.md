@@ -13,17 +13,18 @@ See the [results](https://termennetwerk.netwerkdigitaalerfgoed.nl/?q=pink+floyd&
 
 It is possible to use wildcards, special tokens and boolean operators but be careful not every source will react in the same way, so results can sometimes be unexpected. A lot of effort has been put harmonizing the overall behaviour, more on this topic later on.
 
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/4b2140e3-8020-45e3-8f92-7993f9d66aed)
+
 In order to get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available.
 
 All search or lookup queries require a URI of one or more sources to query. To find source URI you can run a simple query like this:
 
-![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/d9ff5bd6-39bb-4da5-bef8-cd154dc872ae)
-
-
-```query sources {
+```graphql
+query sources {
   sources {
     name
     uri
     description
   }
-}```
+}
+```
