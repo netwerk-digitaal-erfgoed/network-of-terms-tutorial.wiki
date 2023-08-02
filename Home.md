@@ -1,4 +1,4 @@
-## Welcome to this tutorial for learning more about the functionality and use of the Network of Terms. 
+### Welcome to this tutorial for learning more about the functionality and use of the Network of Terms. 
 
 This tutorial covers the following topics:
 
