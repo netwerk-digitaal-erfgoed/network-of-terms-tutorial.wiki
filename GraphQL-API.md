@@ -1,6 +1,12 @@
-In order to get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available.
+### Playground
+In order to get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available. The Playground opens with the following screen
 
-All search or lookup queries require a URI of one or more sources to query. To find source URI you can run a simple query like this:
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/89c32336-fc6c-4caa-9ae0-8395f47edae7)
+
+The API is self documented and more information on the schema, the fields and the default values can be found by navigating through the documentation found in the upper left corner (see red circle).
+
+### List available sources
+Every search or lookup queries requires an URI of one or more sources to query. To find source URI you can the following simple query:
 
 ```graphql
 query sources {
@@ -11,3 +17,105 @@ query sources {
   }
 }
 ```
+Paste this query in the editor of the Playground and execute the query by hitting the run button (see green circle above)
+
+A JSON-object is returned with an array of sources with a name, URI and description. 
+
+When editing the field list of the query you will notice a type ahead function that shows the all available fields for this specific context. You can use this to explore the additional data available in the API. 
+
+In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will store the URI of the 'Muziek: personen en groepen' source and reuse this in the following search query
+
+```graphql
+# Query a specific source 
+query {
+  terms(
+    sources: ["https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb#mw-personengroepen"]
+    query: "Pink Floyd"
+    queryMode:OPTIMIZED
+  ) {
+    source {
+      uri
+    } 
+    result {
+      ... on Terms {
+        terms {
+          uri
+          prefLabel
+          scopeNote
+        }
+      }
+    }
+  }
+}
+```
+
+_Note: the queryMode:OPTIMIZED flag is set to activate a preprocessor that handles diacritics and other special cases, in the near future this will be the default mode of operation._ 
+
+The result is a list of matching terms with their URI, prefLabel and scopeNote. 
+
+Multiple sources can be queried simultaneously by expanding the list of sources to query. 
+
+```graphql
+# Query a multiple sources
+query {
+  terms(
+    sources: [
+       "https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb#mw-personengroepen",
+       "https://query.wikidata.org/sparql#entities-persons"
+    ]
+    query: "Roger Waters"
+    queryMode:OPTIMIZED
+  ) {
+    source {
+      uri
+    } 
+    result {
+      ... on Terms {
+        terms {
+          uri
+          prefLabel
+          scopeNote
+        }
+      }
+    }
+  }
+}
+```
+
+Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process a timeout interval can be specified in the query. In the result array the actual measured response times are given back. When the timeout limit is hit an error message is set. Use the following query in the Playground to play around with different value for the timeout parameter and see the results.
+
+```graphql
+query {
+  terms(
+    sources: [
+     "https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb#mw-personengroepen",
+     "https://query.wikidata.org/sparql#entities-persons"
+    ]
+    query: "Roger Waters"
+    queryMode:OPTIMIZED
+    timeoutMs:1000
+  ) {
+    source {
+      uri
+    } 
+    result {
+      ... on Terms {
+        terms {
+          uri
+          prefLabel
+        }
+      }
+      ...on Error {
+        message
+      }
+    }
+    ...on TermsQueryResult {
+      responseTimeMs 
+    }
+  }
+}
+```
+
+
+
+
