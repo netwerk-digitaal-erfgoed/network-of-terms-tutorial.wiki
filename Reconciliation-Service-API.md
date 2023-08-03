@@ -1,3 +1,60 @@
 The Network of Terms offers a Reconciliation Service API that is compliant with [specification published by the W3C Entity Reconciliation Community Group](https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/).
 
-Through this Reconciliation Service API all the configured data sources are available for reconciliation tasks in tools like [OpenRefine](https://openrefine.org/).  
+Through this Reconciliation Service API all the configured data sources are available for reconciliation tasks in tools like [OpenRefine](https://openrefine.org/).
+
+The Network of Terms can provide a Reconcilation Service endpoint for each of the available sources, this is part of the default configuration settings in the [Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Catalog).
+  
+The following GraphQL query list all the available endpoints:
+```graphql
+# List available terminology sources and their Reconcilation Service endpoints
+query sources {
+  sources {
+    name
+    uri
+    description
+    features {
+      type
+      url
+    }
+  }
+}
+```
+
+The resulting JSON-objects show the source list with an additional feature information. The URL paired with the RECONCILIATION type field is the address of the Reconciliation Service endpoint for this source. See the sample below: 
+
+```json
+{
+  "name": "Muziek: personen en groepen",
+  "uri": "https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb#mw-personengroepen",
+  "description": "Artiesten, zowel personen als groepen, in de collectie van Muziekweb",
+  "features": [
+    {
+      "type": "RECONCILIATION",
+      "url": "https://termennetwerk-api.netwerkdigitaalerfgoed.nl/reconcile/https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb%23mw-personengroepen"
+    }
+  ]
+}
+```
+
+The Reconciliation endpoint can be used in tools like OpenRefine. 
+
+### Demonstration with OpenRefine
+The following screenshots show a reconcile process with above data source in OpenRefine executed on list of composer extracted from Wikidata.
+
+* load [this sample dataset](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/sample-list-of-composers-from-wikidata.csv) in OpenRefine and start a new project
+* select the "reconcile/start reconciling..." option in the itemLabel column
+* chose the option "add standard service"
+* add the Reconciliation Service endpoint URL found in the result set above
+
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/f8ece343-3956-480d-869e-207aaa8cfa18)
+
+* make sure that the options are according to this screenshot:  
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/01aac5f2-d2d1-4a50-a4c4-86a347972abb)
+ 
+* hit "start reconciling..." and be patient!
+
+The result should look like this:
+
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/2c4f75e1-00b0-4a99-b884-c7ffaf4908a6)
+
+ 
