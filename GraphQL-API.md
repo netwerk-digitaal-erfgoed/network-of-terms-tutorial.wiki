@@ -1,12 +1,12 @@
 ### Playground
 To get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available. The Playground opens with the following screen
 
-![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/89c32336-fc6c-4caa-9ae0-8395f47edae7)
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/79cdb468-9caa-4004-8417-7ecde542d5ea)
 
-The API is self documented and more information on the schema, the fields and the default values can be found by navigating through the documentation found in the upper left corner (see red circle).
+The API is self documented and more information on the schema, the fields and the default values can be found by navigating through the documentation available in the upper left corner (see red circle).
 
 ### List available sources
-Every search or lookup queries requires an URI of one or more sources to query. To find source URI you can the following simple query:
+Every search or lookup query requires an URI of one or more sources to query. To find source URI you can the following simple query:
 
 ```graphql
 query sources {
@@ -21,9 +21,10 @@ Paste this query in the editor of the Playground and execute the query by hittin
 
 A JSON-object is returned with an array of sources with a name, URI and description. 
 
-When editing the field list of the query you will notice a type ahead function that shows the all available fields for this specific context. You can use this to explore the additional data available in the API. 
+_Note: When editing the field list of the query you will notice a type ahead function that shows all available fields for the current context. You can use this to explore the additional data available in the API._
 
-In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will store the URI of the 'Muziek: personen en groepen' source and reuse this in the following search query
+### Query a single source
+In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will use the URI of the 'Muziek: personen en groepen' source in the following search query
 
 ```graphql
 # Query a specific source 
@@ -51,8 +52,9 @@ query {
 
 _Note: the queryMode:OPTIMIZED flag is set to activate a preprocessor that handles diacritics and other special cases, in the near future this will be the default mode of operation._ 
 
-The result is a list of matching terms with their URI, prefLabel and scopeNote. 
+The result is a list of matching terms described with a URI, prefLabel and scopeNote. 
 
+### Query multiple sources
 Multiple sources can be queried simultaneously by expanding the list of sources to query. 
 
 ```graphql
@@ -82,7 +84,8 @@ query {
 }
 ```
 
-Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process a timeout interval can be specified in the query. In the result array the actual measured response times are given back. 
+### Timeout handling
+Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process, a timeout interval can be specified in the query. In the result array the actual measured response times are given back. 
 
 When the timeout limit is hit an error message is set, in this case the reported response times are based on the timeout limit and the time spent on internal processing. 
 
@@ -120,7 +123,8 @@ query {
 }
 ```
 
-As shown in the Demonstrator section the GraphQL API also offers a lookup function that reports on details about the URI. It show the source where the URI comes from and its description in a harmonized SKOS format. The following query demonstrates this functionality.
+### Lookup query
+As shown in the Demonstrator section the GraphQL API also offers a lookup function that reports on details about a URI that has been found in previous searches. The result shows the source where the URI comes from and its description in a harmonized SKOS format. The following query demonstrates this functionality.
 
 
 ```graphql
