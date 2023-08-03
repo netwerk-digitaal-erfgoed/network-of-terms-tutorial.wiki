@@ -1,5 +1,5 @@
 ### Playground
-In order to get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available. The Playground opens with the following screen
+To get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available. The Playground opens with the following screen
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/89c32336-fc6c-4caa-9ae0-8395f47edae7)
 
@@ -82,7 +82,11 @@ query {
 }
 ```
 
-Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process a timeout interval can be specified in the query. In the result array the actual measured response times are given back. When the timeout limit is hit an error message is set. Use the following query in the Playground to play around with different value for the timeout parameter and see the results.
+Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process a timeout interval can be specified in the query. In the result array the actual measured response times are given back. 
+
+When the timeout limit is hit an error message is set, in this case the reported response times are based on the timeout limit and the time spent on internal processing. 
+
+Use the following query in the Playground to play around with different value for the timeout parameter and see the results.
 
 ```graphql
 query {
@@ -116,6 +120,33 @@ query {
 }
 ```
 
+As shown in the Demonstrator section the GraphQL API also offers a lookup function that reports on details about the URI. It show the source where the URI comes from and its description in a harmonized SKOS format. The following query demonstrates this functionality.
 
+
+```graphql
+# Look up the resource description of a URI
+query {
+  lookup(
+    uris: ["https://data.muziekweb.nl/Link/M00000086786"],
+  ) {
+    uri
+    source {
+      ... on Source {
+        uri
+        name
+      }
+    }
+    result {
+      ... on Term {
+        uri
+        prefLabel
+        scopeNote
+      }
+    }
+  }
+}
+```
+
+The relation between URI and source is configured statically in the Catalog based on the assumption that URIs in a source can be recognized by a static prefixes. See the Catalog section for more details. 
 
 
