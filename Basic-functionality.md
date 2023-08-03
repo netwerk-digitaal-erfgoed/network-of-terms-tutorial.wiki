@@ -11,7 +11,9 @@ Below is an example of basic search query:
 
 See the [results](https://termennetwerk.netwerkdigitaalerfgoed.nl/?q=pink+floyd&datasets=https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb%23mw-personengroepen) on the live site.    
 
-It is possible to use wildcards, special tokens and boolean operators, but be careful not every source will react in the same way, so results can sometimes be unexpected. A lot of effort has been put harmonizing the overall behaviour, more on this topic later on.
+It is possible to use wildcards, special tokens and boolean operators, but be careful not every source will react in the same way, so results can sometimes be unexpected. A lot of effort has been put in harmonizing the overall behaviour, more on this topic later on.
+
+The Nework of Terms also offers the option to a reverse search, so start with a URI and find the reference to its definition. This function is call the lookup function and works for every available URI in the data source configured in the Network of Terms.
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/4b2140e3-8020-45e3-8f92-7993f9d66aed)
 
