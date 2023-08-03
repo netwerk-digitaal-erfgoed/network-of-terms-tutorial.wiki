@@ -11,7 +11,7 @@ See the [results](https://termennetwerk.netwerkdigitaalerfgoed.nl/?q=pink+floyd&
 
 It is possible to use wildcards, special tokens and boolean operators, but be careful not every source will react in the same way, so results can sometimes be unexpected. A lot of effort has been put in harmonizing the overall behaviour, more on this topic later on.
 
-The Nework of Terms also offers the option to a reverse search, so start with a URI and find the reference to its definition. This function is call the lookup function and works for every available URI in the data source configured in the Network of Terms.
+The Nework of Terms also offers the option of a reverse search, so starting with an URI results in a reference to its definition. This function is call the lookup function and works for every available URI in the data source configured in the Network of Terms.
 
 [![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/d6a36d27-a21b-469f-b040-bf58b3cee993)](https://termennetwerk.netwerkdigitaalerfgoed.nl/lookup?uri=https://data.muziekweb.nl/Link/M00000086786)
 
