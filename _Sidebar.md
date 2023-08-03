@@ -2,7 +2,7 @@
 
 * [Goal and purpose](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Goal-and-purpose-of-the-Network-of-Terms)
 * [Current implementations](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Implementations)
-* [Main Components](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Main-Components)
+* [Main components](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Main-components)
   * [GraphQL API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/GraphQL-API)
   * [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator)
   * [Reconciliation Service API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Reconciliation-Service-API)
