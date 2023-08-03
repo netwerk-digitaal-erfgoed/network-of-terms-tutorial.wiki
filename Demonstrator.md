@@ -5,7 +5,7 @@ The home page is available in Dutch and English and the FAQ pages provide detail
 
 Below is an example of basic search query:
 
-![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/7360d86b-7725-4042-b702-91195261f20a)
+[![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/7360d86b-7725-4042-b702-91195261f20a)](https://termennetwerk.netwerkdigitaalerfgoed.nl/?q=Pink+Floyd&datasets=https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb%23mw-personengroepen)
 
 See the [results](https://termennetwerk.netwerkdigitaalerfgoed.nl/?q=pink+floyd&datasets=https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb%23mw-personengroepen) on the live site.    
 
