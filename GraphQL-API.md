@@ -153,4 +153,5 @@ query {
 
 The relation between URI and source is configured statically in the Catalog based on the assumption that URIs in a source can be recognized by a static prefixes. See the Catalog section for more details. 
 
-
+### Source code
+The source of the GraphQL API can be found in the [graphql package of the network-of-terms repository](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-graphql). 
