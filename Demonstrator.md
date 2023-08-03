@@ -13,4 +13,6 @@ It is possible to use wildcards, special tokens and boolean operators, but be ca
 
 The Nework of Terms also offers the option to a reverse search, so start with a URI and find the reference to its definition. This function is call the lookup function and works for every available URI in the data source configured in the Network of Terms.
 
-[![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/4b2140e3-8020-45e3-8f92-7993f9d66aed)](https://termennetwerk.netwerkdigitaalerfgoed.nl/lookup?uri=https://data.muziekweb.nl/Link/M00000086786)
+[![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/d6a36d27-a21b-469f-b040-bf58b3cee993)](https://termennetwerk.netwerkdigitaalerfgoed.nl/lookup?uri=https://data.muziekweb.nl/Link/M00000086786)
+
+
