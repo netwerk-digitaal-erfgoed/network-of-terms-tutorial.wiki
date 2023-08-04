@@ -7,7 +7,7 @@
   * [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator)
   * [Reconciliation Service API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Reconciliation-Service-API)
   * [Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Catalog)
-* Running it locally
+* Running the Network of Terms locally
   * Run the GraphQL API
   * Run the Demonstrator
 * Catalog configuration
