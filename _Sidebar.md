@@ -1,4 +1,4 @@
-* [Home](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Home)
+* [Home](Home)
 
 * [Goal and purpose](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Goal-and-purpose-of-the-Network-of-Terms)
 * [Current implementations](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Implementations)
