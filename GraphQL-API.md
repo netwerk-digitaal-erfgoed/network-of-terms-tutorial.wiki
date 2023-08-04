@@ -21,7 +21,8 @@ Paste this query in the editor of the Playground and execute the query by hittin
 
 A JSON-object is returned with an array of sources with a name, URI and description. 
 
-_Note: When editing the field list of the query you will notice a type ahead function that shows all available fields for the current context. You can use this to explore the additional data available in the API._
+> [!NOTE]
+> When editing the field list of the query you will notice a type ahead function that shows all available fields for the current context. You can use this to explore the additional data available in the API.
 
 ### Query a single source
 In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will use the URI of the 'Muziek: personen en groepen' source in the following search query
