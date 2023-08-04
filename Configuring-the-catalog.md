@@ -1,10 +1,10 @@
 ### Introduction to the Catalog
 
-The Catalog is the core component of the Network of Terms. Adding new terminology sources to the Network of Terms is only a matter of making changes to the Catalog configuration. **No changes of the code itself are necessary**. The Catalog only exists of JSON-LD files and SPARQL queries.   
+The Catalog is the core component of the Network of Terms. Adding new terminology sources to the Network of Terms is only a matter of making changes to the Catalog configuration. **No changes of the code itself are necessary**. The Catalog only exists of files containing JSON-LD objects or SPARQL queries.   
 
 To make changes to the Catalog it is important to understand the structure and data model behind it. 
 
-The Catalog is part of the network-of-terms source code and is a separate package located in `packages/network-of-terms-catalog`. The Catalog has the following file structure:
+The Catalog is part of the [network-of-terms repository](https://github.com/netwerk-digitaal-erfgoed/network-of-terms) and is a separate package located in `packages/network-of-terms-catalog`. The Catalog has the following file structure:
 ```
 * catalog/
   * publishers.jsonld     # definition of organizations that publish data sources
@@ -49,7 +49,7 @@ Every publisher of a dataset needs to have a unique id defined in the `publisher
 ```
 
 ### Definition of datasets
-For each terminology source that needs to be connected to the Network of Terms a dataset description is needed. Each dataset description is described in a separate file for each source using the Schema.org vocabulary. Typically these files are located in the `./datasets` directory. As the data model show the dataset description actually describes to major types, the `Dataset` and the `Datadownload`. 
+For each terminology source that is connected to the Network of Terms a dataset description is needed. Each dataset description is described in a separate file for each source using the Schema.org vocabulary. Typically these files are located in the `./datasets` directory. As the data model shows, the dataset description describes to important types: the `Dataset` and the `Datadownload`. 
 
 The definition of the for the `Dataset` consists of the following entries:
 
@@ -97,10 +97,10 @@ The definition of the for the `Dataset` consists of the following entries:
 
 _Note: The `url` definition determines the behaviour of the lookup function. In this example url is defined as the `http://vocab.getty.edu/aat/`. All lookup queries for URIs that start with this prefix will be executed on the sparql endpoint belonging to this data source._  
 
-The second part of the dataset description defines the `Distribution`, this is the critical part and should be defined carefully.
+The second part of the dataset description defines the `DataDownload`, this is the critical part and should be defined carefully.
 ```jsonld
     {
-      "@id": "UNIQUE ID FOR THIS DISTRIBUTION ENDPOINT, CAN BE MINTED
+      "@id": "UNIQUE ID FOR THIS DATA DOWNLOAD ENDPOINT, CAN BE A MINTED URI
               EXAMPLE: http://vocab.getty.edu/aat/sparql/materials",
 
       "@type": "FIXED VALUE: DataDownload",
