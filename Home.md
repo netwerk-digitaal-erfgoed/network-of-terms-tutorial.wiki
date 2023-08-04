@@ -5,7 +5,7 @@ This tutorial covers the following topics:
 * [goal and purpose of the Network of Terms](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Goal-and-purpose-of-the-Network-of-Terms)
 * [current implementations](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Implementations)
 * [main components](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Main-Components)
-* installing the Network of Terms locally
+* run your own Network of Terms instance
 * an introduction to the catalog
 * modifying existing queries
 * add new datasources
