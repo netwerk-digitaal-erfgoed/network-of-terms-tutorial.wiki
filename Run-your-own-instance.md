@@ -8,3 +8,4 @@ It is also possible to run the software as containers using `docker compose`. Se
 Follow the instructions on these pages once you have a Node or Docker Compose evironment available:
 
 * [Running the GraphQL API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-GraphQL-API)
+* [Running the Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-Demonstrator)
