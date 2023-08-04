@@ -4,7 +4,7 @@ The Catalog is the core component of the Network of Terms. Adding new terminolog
 
 To make changes to the Catalog it is important to understand the structure and data model behind it. 
 
-The Catalog is located a separate package located in `packages/network-of-terms-catalog`. The Catalog has the following file structure:
+The Catalog is part of the network-of-terms source code and is a separate package located in `packages/network-of-terms-catalog`. The Catalog has the following file structure:
 ```
 * catalog/
   * publishers.jsonld     # definition of organizations that publish data sources
