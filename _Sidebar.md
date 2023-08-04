@@ -10,7 +10,7 @@
 * [Run your own Network of Terms instance](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Run-your-own-instance)
   * [Running the GraphQL API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-GraphQL-API)
   * [Running the Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-Demonstrator)
-* [Catalog configuration](../Configuring-the-catalog)
+* [Catalog configuration](Configuring-the-catalog)
   * Making changes to the queries
   * Adding a new data source
   * Setup your own catalog
