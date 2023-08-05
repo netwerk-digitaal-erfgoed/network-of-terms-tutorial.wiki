@@ -25,7 +25,7 @@ The image below pictures the data model of the Catalog describing the classes an
 ### Definition of dataset publishers
 Every publisher of a dataset needs to have a unique id defined in the `publishers.jsonld`. The linked data in this file is based on the Schema.org vocabulary. Below is an example showing the purpose of the fields, followed by a real example from the current configuration.
 
-```jsonld
+```json
 {
   "@context": "https://schema.org/docs/jsonldcontext.jsonld",
   "@graph": [
@@ -53,7 +53,7 @@ For each terminology source that is connected to the Network of Terms a dataset 
 
 The definition of the for the `Dataset` consists of the following entries:
 
-```jsonld
+```json
 {
   "@context": "https://schema.org/docs/jsonldcontext.jsonld",
 
@@ -98,7 +98,7 @@ The definition of the for the `Dataset` consists of the following entries:
 _Note: The `url` definition determines the behaviour of the lookup function. In this example url is defined as the `http://vocab.getty.edu/aat/`. All lookup queries for URIs that start with this prefix will be executed on the sparql endpoint belonging to this data source._  
 
 The second part of the dataset description defines the `DataDownload`, this is the critical part and should be defined carefully.
-```jsonld
+```json
     {
       "@id": "UNIQUE ID FOR THIS DATA DOWNLOAD ENDPOINT, CAN BE A MINTED URI
               EXAMPLE: http://vocab.getty.edu/aat/sparql/materials",
