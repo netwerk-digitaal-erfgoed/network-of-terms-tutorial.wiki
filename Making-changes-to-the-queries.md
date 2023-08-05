@@ -99,9 +99,9 @@ For demonstration purposes we take the AAT Materials query and change the Dutch 
 
 Now start the GraphQL API server and the Demonstrator (if you haven't done so already) and search for f.e. 'wood', you should the results with English labels and descriptions as shown below. 
 
-![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/1484b70a-32de-4407-919b-9001675477a9)
+![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/4426228e-d4b2-4c34-866b-2fc902aac88a)
 
-_Note: you will see the same results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages._ 
+_Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages._ 
 
 
 
