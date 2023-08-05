@@ -97,7 +97,11 @@ This part of the query shows a fairly straightforward mapping from the earlier s
 ### Change the query
 For demonstration purposes we take the AAT Materials query and change the Dutch language (aat:300388256) restriction into English (aat:300388277). The file [aat-materials-with-en-labels.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials-with-en-labels.rq) in the `example directory` shows the result. Copy this file into `catalog/queries/search` map located under the `network-of-terms/packages/network-of-terms-catalog` package. Now update the catalog/datasets/aat-materials.jsonld by changing the name of the search query as shown in [aat-materials.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials.jsonld).
 
-Now start the GraphQL API server and the Demonstrator (if you haven't done so already) and search for f.e. 'wood', you should the results with English labels and descriptions. Special remark: you will see the same results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages. 
+Now start the GraphQL API server and the Demonstrator (if you haven't done so already) and search for f.e. 'wood', you should the results with English labels and descriptions as shown below. 
+
+![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/00b0f769-dbb3-448d-9a84-7829eb06bb94)
+
+Special remark: you will see the same results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages. 
 
 
 
