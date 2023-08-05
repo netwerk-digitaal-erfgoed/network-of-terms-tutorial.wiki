@@ -57,8 +57,7 @@ The definition of the for the `Dataset` consists of the following entries:
 {
   "@context": "https://schema.org/docs/jsonldcontext.jsonld",
 
-  "@id": "UNIQUE IDENTIFIER FOR THE DATASET A REAL URI OR MINTED VERSION
-          EXAMPLE: http://vocab.getty.edu/aat/materials",
+  "@id": "UNIQUE IDENTIFIER FOR THE DATASET A REAL URI OR MINTED VERSION, EXAMPLE: http://vocab.getty.edu/aat/materials",
 
   "@type": "FIXED VALUE: Dataset",
 
@@ -80,8 +79,7 @@ The definition of the for the `Dataset` consists of the following entries:
     }
   ],
   "url": [ 
-    "LIST OF ONE OR MORE PREFIXES THAT IDENTIFY THE URIs THAT CAN BE FOUND IN THIS SOURCE
-     EXAMPLE: http://vocab.getty.edu/aat/"
+    "LIST OF ONE OR MORE PREFIXES THAT IDENTIFY THE URIs THAT CAN BE FOUND IN THIS SOURCE, EXAMPLE: http://vocab.getty.edu/aat/"
   ],
   "description": [
     {
@@ -100,31 +98,26 @@ _Note: The `url` definition determines the behaviour of the lookup function. In 
 The second part of the dataset description defines the `DataDownload`, this is the critical part and should be defined carefully.
 ```json
     {
-      "@id": "UNIQUE ID FOR THIS DATA DOWNLOAD ENDPOINT, CAN BE A MINTED URI
-              EXAMPLE: http://vocab.getty.edu/aat/sparql/materials",
+      "@id": "UNIQUE ID FOR THIS DATA DOWNLOAD ENDPOINT, CAN BE A MINTED URI, EXAMPLE: http://vocab.getty.edu/aat/sparql/materials",
 
       "@type": "FIXED VALUE: DataDownload",
 
-      "contentUrl": "URL OF THE SPARQL ENDPOINT - SHOULD EXISTS!,
-                     EXAMPLE: http://vocab.getty.edu/sparql",
+      "contentUrl": "URL OF THE SPARQL ENDPOINT - SHOULD EXISTS!, EXAMPLE: http://vocab.getty.edu/sparql",
 
       "encodingFormat": "FIXED VALUE: application/sparql-query",
 
       "potentialAction": [
         {
           "@type": "FIXED VALUE: SearchAction",
-          "query": "PATH TO THE SPARQL QUERY FOR SEARCHING IN THE DATA SOURCE
-                    EXAMPLE: file://catalog/queries/search/aat-materials.rq"
+          "query": "PATH TO THE SPARQL QUERY FOR SEARCHING IN THE DATA SOURCE, EXAMPLE: file://catalog/queries/search/aat-materials.rq"
         },
         {
           "@type": "FIXED VALUE: FindAction",
-          "query": "PATH TO THE SPARQL QUERY FOR FINDING URI DEFINITIONS IN THE DATA SOURCE
-                    EXAMPLE: file://catalog/queries/lookup/aat.rq"
+          "query": "PATH TO THE SPARQL QUERY FOR FINDING URI DEFINITIONS IN THE DATA SOURCE, EXAMPLE: file://catalog/queries/lookup/aat.rq"
         },
 
         {
-          "//comment": "USE THE VALUES BELOW FOR ALL DATA SOURCE - DO NOT MODIFY
-                        IT GENERATES THE RECONCILIATION SERVICE ENDPOINT FOR EACH SOURCE",
+          "//comment": "USE THE VALUES BELOW FOR ALL DATA SOURCE - DO NOT MODIFY, IT GENERATES THE RECONCILIATION SERVICE ENDPOINT FOR EACH SOURCE",
           "@type": "Action",
           "target": {
             "@type": "EntryPoint",
