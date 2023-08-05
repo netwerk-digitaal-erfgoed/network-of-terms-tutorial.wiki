@@ -42,7 +42,7 @@ Every publisher of a dataset needs to have a unique id defined in the `publisher
       "alternateName": "Getty"
     },
     {
-      "REPEAT FOR ALL UNIQUE PUBLISHERS OF DATASETS"
+      "//comment":"REPEAT FOR ALL UNIQUE PUBLISHERS OF DATASETS"
     }
   ]
 }
