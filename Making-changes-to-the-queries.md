@@ -1,0 +1,77 @@
+### Introduction to the SPARQL queries
+
+In this example we will look at an existing query and modify it. We will use the [AAT Materials query](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq) which is currently part of the Catalog. 
+
+Before we start making changes to this query we will have a look it in more detail. All queries used in the Network of Terms are SPARQL CONSTRUCT queries. These queries have the following structure
+```sparql
+CONSTRUCT {
+   <rules for mapping the data>
+}
+WHERE { 
+   <rules for selecting the data>
+}
+LIMIT 1000
+```
+
+When executed on a sparql endpoint the result will be a valid RDF containing the ?subjects, ?properties and ?objects defined in the `CONSTRUCT` part. The values for the ?objects are determined by the results of the `WHERE` clause, this is where the actual selection of the data takes place. In general we use a `LIMIT` clause (set to 1000 triples in the result set) to avoid waiting for building a very large result set. In the near future we will changes this LIMIT to a fix number of terms instead of triples to avoid incomplete result sets.
+
+Let's have a closer look at the WHERE part of our example query (reformatted the original for readability):
+
+```sparql
+WHERE {
+
+  # !this is where magic happens!
+  # - the ?query parameters is being replaced on runtime by the actual search string
+  # - this Getty sparql endpoint uses a Lucene index for full text search 
+  # - uris are selected that match the search string on prefLabels, altLabels or the subject ID (default)
+  # - see more information in http://vocab.getty.edu/doc/#Full_Text_Search
+  ?uri luc:term ?query .
+
+  # restrict results to the AAT datasets (often sparql endpoints contain multiple datasets)
+  ?uri void:inDataset <http://vocab.getty.edu/dataset/aat>  .
+    
+  # allow any class that is a subclass of gvn:Subject
+  # but ignore the duplicate gvn:Subject itself
+  ?uri a ?type .
+  ?type rdfs:subClassOf gvp:Subject .
+  FILTER (?type != gvp:Subject) .
+
+  # limit results to the "materials" hierarchy (300010357)
+  ?uri gvp:broaderPreferred+ <http://vocab.getty.edu/aat/300010357> .
+
+  # read the prefLabel string in the Dutch language
+  ?uri skosxl:prefLabel ?prefLabel_uri .
+  ?prefLabel_uri skosxl:literalForm ?prefLabel .
+  ?prefLabel_uri dcterms:language aat:300388256 . # Dutch (language)
+
+  # gather more information in the same way, if available
+  OPTIONAL {
+    ?uri skosxl:altLabel ?altLabel_uri .
+    ?altLabel_uri skosxl:literalForm ?altLabel .
+    ?altLabel_uri dcterms:language aat:300388256 . # Dutch (language)
+        
+  }
+  OPTIONAL {
+    ?uri skos:scopeNote ?scopeNote_uri .
+    ?scopeNote_uri rdf:value ?scopeNote .
+    ?scopeNote_uri dcterms:language aat:300388256 . # Dutch (language)
+  }
+  OPTIONAL {
+    ?uri rdfs:seeAlso ?rdfs_seeAlso
+  }
+  OPTIONAL {
+    ?uri gvp:broaderPreferred ?broader_uri .
+    ?broader_uri skosxl:prefLabel ?broader_uri_skosxl .
+    ?broader_uri_skosxl skosxl:literalForm ?broader_prefLabel .
+    ?broader_uri_skosxl dcterms:language aat:300388256 . # Dutch (language)
+
+  }
+  OPTIONAL {
+    ?uri skos:narrower ?narrower_uri .
+    ?narrower_uri skosxl:prefLabel ?narrower_uri_skosxl .
+    ?narrower_uri_skosxl skosxl:literalForm ?narrower_prefLabel .
+    ?narrower_uri_skosxl dcterms:language aat:300388256 . # Dutch (language)
+  }
+}
+```
+The 
