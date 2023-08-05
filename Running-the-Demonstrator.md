@@ -33,6 +33,6 @@ It talks a short while to start the server, when it is up you a screen like this
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/20c453a8-a7f5-49f9-af76-2cb5edfe464a)
 
-Open your browser and go to http://localhost:3000/, you should see the Demonstrator client.
+Take note of the exact port number, when running multiple docker containers this could differ from the port number used in this example. Open your browser and go to http://localhost:{port-number}/, you should see the Demonstrator client.
 
 If you have already started the GraphQL API the list for terminology sources should show all the available sources.  
