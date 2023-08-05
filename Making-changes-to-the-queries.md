@@ -15,6 +15,7 @@ LIMIT 1000
 
 When executed on a sparql endpoint the result will be a valid RDF containing the ?subjects, ?properties and ?objects defined in the `CONSTRUCT` part. The values for the ?objects are determined by the results of the `WHERE` clause, this is where the actual selection of the data takes place. In general we use a `LIMIT` clause (set to 1000 triples in the result set) to avoid waiting for building a very large result set. In the near future we will changes this LIMIT to a fix number of terms instead of triples to avoid incomplete result sets.
 
+### WHERE part: selection of the data 
 Let's have a closer look at the WHERE part of our example query (reformatted the original for readability):
 
 ```sparql
@@ -74,4 +75,6 @@ WHERE {
   }
 }
 ```
+
+### CONSTRUCT part: mapping of the data
 The 
