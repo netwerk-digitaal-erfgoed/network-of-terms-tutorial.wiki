@@ -101,7 +101,7 @@ Now start the GraphQL API server and the Demonstrator (if you haven't done so al
 
 ![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/1484b70a-32de-4407-919b-9001675477a9)
 
-Special remark: you will see the same results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages. 
+_Note: you will see the same results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages._ 
 
 
 
