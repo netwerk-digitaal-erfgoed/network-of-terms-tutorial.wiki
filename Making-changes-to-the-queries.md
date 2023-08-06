@@ -1,8 +1,8 @@
 ### Introduction to the SPARQL queries
 
-In this example we will look at an existing query and modify it. We will use the [AAT Materials query](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq) which is currently part of the Catalog. 
+In this example we will look at an existing query and modify it. We will use the [AAT Materials query](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq) which is currently part of the Catalog. This query is used for searching in the Art & Architecture Thesaurus for terms about materials. The current query supports searching in multiple languages but selects only Dutch labels in the results. In this example we will change the query to select English labels.
 
-Before we start making changes to this query we will have a look it in more detail. All queries used in the Network of Terms are SPARQL CONSTRUCT queries. These queries have the following structure
+But before we start making changes to this query we will have a look the general form of the queries. All queries used in the Network of Terms are SPARQL CONSTRUCT queries. These queries have the following structure
 ```sparql
 CONSTRUCT {
    <rules for mapping the data>
@@ -16,7 +16,7 @@ LIMIT 1000
 When executed on a sparql endpoint the result will be a valid RDF containing the ?subjects, ?properties and ?objects defined in the `CONSTRUCT` part. The values for the ?objects are determined by the results of the `WHERE` clause, this is where the actual selection of the data takes place. In general we use a `LIMIT` clause (set to 1000 triples in the result set) to avoid waiting for building a very large result set. In the near future we will changes this LIMIT to a fix number of terms instead of triples to avoid incomplete result sets.
 
 ### WHERE part: selection of the data 
-Let's have a closer look at the WHERE part of our example query (reformatted the original for readability):
+Let's have a closer look at the WHERE part of our example query (reformatted for readability):
 
 ```sparql
 WHERE {
@@ -77,7 +77,7 @@ WHERE {
 ```
 
 ### CONSTRUCT part: mapping of the data
-The CONSTRUCT part takes care of mapping the selected data to SKOS. In this way the diversity of the source data is being harmonized to a standardized vocabulary. This simplifies the process of interpretation by other systems. It should be noted that a loss of semantic accuracy will occur. This is not a big problem when the data is only used to support the discovery process. For serious reuse of the data the original data should be dereferenced directly from the URI or query in the sparql endpoint. 
+The CONSTRUCT part takes care of mapping the selected data to SKOS. In this way the diversity of the source data is being harmonized into a standardized vocabulary. This simplifies the process of interpretation by other systems. The CONSTRUCT part of the query shows a fairly straightforward mapping from the earlier selected data to the simplified SKOS model.  
 
 ```sparql
 CONSTRUCT {
@@ -92,16 +92,17 @@ CONSTRUCT {
     ?narrower_uri skos:prefLabel ?narrower_prefLabel .
 }
 ```
-This part of the query shows a fairly straightforward mapping from the earlier selected data to the simplified SKOS model. 
+It should be noted that a loss of semantic accuracy will occur in this transformation, especially when the original data is described in another vocabulary like Schema.org, Linked Art or Wikidata. This is not a problem as long as the data is only used to support the discovery process. For serious reuse of the data the original data should be dereferenced directly from the URI or query in the sparql endpoint.
+
 
 ### Change the query
-For demonstration purposes we take the AAT Materials query and change the Dutch language (aat:300388256) restriction into English (aat:300388277). The file [aat-materials-with-en-labels.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials-with-en-labels.rq) in the `example directory` shows the result. Copy this file into `catalog/queries/search` map located under the `network-of-terms/packages/network-of-terms-catalog` package. Now update the catalog/datasets/aat-materials.jsonld by changing the name of the search query as shown in [aat-materials.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials.jsonld).
+For demonstration purposes we will change the AAT Materials query and change the Dutch language (aat:300388256) restriction into English (aat:300388277). The file [aat-materials-with-en-labels.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials-with-en-labels.rq) in the `example directory` shows the result. Copy this file into `catalog/queries/search` map located under the `network-of-terms/packages/network-of-terms-catalog` package. Now update the catalog/datasets/aat-materials.jsonld by changing the name of the search query as shown in [aat-materials.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/aat-materials.jsonld).
 
 Now start the GraphQL API server and the Demonstrator (if you haven't done so already) and search for f.e. 'wood', you should the results with English labels and descriptions as shown below. 
 
 ![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/4426228e-d4b2-4c34-866b-2fc902aac88a)
 
-_Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all languages._ 
+_Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all available languages._ 
 
 
 
