@@ -1,0 +1,62 @@
+### Requirements for data sources
+A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried in through a sparql endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a sparql endpoint. 
+
+In a special case, Geonames, we toke the responsibility ourself of harvesting, mapping an running a sparql endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
+
+### Writing the SPARQL queries
+The most difficult (and fun part) of adding a new source is writing the SPARQL query for searching form terms. This is interactive process that is the easiest when done directly on the sparql endpoint of the source, or often more convenient, using the [Yasgui sparql editor](http://yasgui.triply.cc/). The best way to start with writing a query is off course trying to find an [existing query in the Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-catalog/catalog/queries/search) that performs a similar task. 
+
+First of all concentrate on the selection of the data, use the `SELECT * WHERE { }` structure to find learn about the data. Look at the available classes in the data and determine the most relevant to use. 
+
+As an example we will create a new query to search for names in the [Integrated Authority File (GND)](https://www.dnb.de/EN/Professionell/Standardisierung/GND/gnd_node.html) of the German National Library (DNB). Although the DNB does not offer an sparql endpoint, we found [a beta version offered by ZBW](https://zbw.eu/beta/sparql-lab/about/), the address of the sparql endpoint is: `https://zbw.eu/beta/sparql/gnd/query`
+
+The following basic query searches the GND for persons names. See the comments in the query for more details.
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX text: <http://jena.apache.org/text#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gndo:    <https://d-nb.info/standards/elementset/gnd#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+CONSTRUCT {
+    ?person a skos:Concept ;
+       skos:prefLabel ?preferredNameForThePerson ;
+       skos:altLabel ?variantNameForThePerson ;
+       skos:scopeNote ?scopeNote;
+       rdfs:seeAlso ?sameAs .
+}
+WHERE {
+  # use the available full text index 
+  ?person text:query ?query .
+
+  # limit the results to the DifferentiatedPerson class
+  ?person a gndo:DifferentiatedPerson .
+
+  # every person should have a preffered name
+  ?person gndo:preferredNameForThePerson ?preferredNameForThePerson .
+
+  # collect optional variant names
+  OPTIONAL { ?person gndo:variantNameForThePerson ?variantNameForThePerson }
+
+  # collect some more data useful for disambiguation
+  # the API has no facilities for reporting detailed data
+  # but we can build a scopeNote from it
+  OPTIONAL { ?person gndo:dateOfBirth ?dateOfBirth  }
+  OPTIONAL { ?person gndo:placeOfBirth/gndo:preferredNameForThePlaceOrGeographicName ?placeOfBirth }
+  OPTIONAL { ?person gndo:dateOfDeath ?dateOfDeath }
+  OPTIONAL { ?person gndo:placeOfDeath/gndo:preferredNameForThePlaceOrGeographicName ?placeOfDeath }
+  BIND( "" as ?s1 ) .
+  BIND( IF( BOUND( ?dateOfBirth ), CONCAT ( ?s1, "born in ", STR( ?dateOfBirth ), " " ), ?s1 ) as ?s2 )
+  BIND( IF( BOUND( ?placeOfBirth ),CONCAT( ?s2," (", ?placeOfBirth, ") "), ?s2 ) as ?s3 )
+  BIND( IF( BOUND( ?dateOfDeath ), CONCAT( ?s3," deceased in ", STR(?dateOfDeath)), ?s3 ) as ?s4)
+  BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
+
+  # collect the sameAs links, we can report these as seeAlso values
+  OPTIONAL { ?person owl:sameAs ?sameAs }
+
+} limit 1000
+```
+In runtime the ?query variable will be replaced by the actual search term. When you past this query in the SPARQL editor and replace ?query with "Grass" (or any other keyword you like) it you should come back with valid results.
