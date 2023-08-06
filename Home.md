@@ -7,6 +7,6 @@ This tutorial covers the following topics:
 * [main components](Main-Components)
 * [run your own Network of Terms instance](Run-your-own-instance)
 * [an introduction to the catalog](Configuring-the-catalog)
-* modifying existing queries
-* add new datasources
+* [making changes to the queries](Making-changes-to-the-queries)
+* [adding a new data source](Adding-a-new-data-source)
 * run your own version of the catalog  
