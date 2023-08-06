@@ -3,7 +3,7 @@ A next step in changing the Network of Terms configuration to fit your purpose i
 
 In a special case, Geonames, we toke the responsibility ourself of harvesting, mapping an running a sparql endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
 
-### Writing the SPARQL queries
+### Writing the SPARQL search query
 The most difficult (and fun part) of adding a new source is writing the SPARQL query for searching form terms. This is interactive process that is the easiest when done directly on the sparql endpoint of the source, or often more convenient, using the [Yasgui sparql editor](http://yasgui.triply.cc/). The best way to start with writing a query is off course trying to find an [existing query in the Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-catalog/catalog/queries/search) that performs a similar task. 
 
 First of all concentrate on the selection of the data, use the `SELECT * WHERE { }` structure to find learn about the data. Look at the available classes in the data and determine the most relevant to use. 
@@ -22,7 +22,7 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 CONSTRUCT {
-    ?person a skos:Concept ;
+    ?uri a skos:Concept ;
        skos:prefLabel ?preferredNameForThePerson ;
        skos:altLabel ?variantNameForThePerson ;
        skos:scopeNote ?scopeNote;
@@ -30,24 +30,24 @@ CONSTRUCT {
 }
 WHERE {
   # use the available full text index 
-  ?person text:query ?query .
+  ?uri text:query ?query .
 
   # limit the results to the DifferentiatedPerson class
-  ?person a gndo:DifferentiatedPerson .
+  ?uri a gndo:DifferentiatedPerson .
 
   # every person should have a preffered name
-  ?person gndo:preferredNameForThePerson ?preferredNameForThePerson .
+  ?uri gndo:preferredNameForThePerson ?preferredNameForThePerson .
 
   # collect optional variant names
-  OPTIONAL { ?person gndo:variantNameForThePerson ?variantNameForThePerson }
+  OPTIONAL { ?uri gndo:variantNameForThePerson ?variantNameForThePerson }
 
   # collect some more data useful for disambiguation
   # the API has no facilities for reporting detailed data
   # but we can build a scopeNote from it
-  OPTIONAL { ?person gndo:dateOfBirth ?dateOfBirth  }
-  OPTIONAL { ?person gndo:placeOfBirth/gndo:preferredNameForThePlaceOrGeographicName ?placeOfBirth }
-  OPTIONAL { ?person gndo:dateOfDeath ?dateOfDeath }
-  OPTIONAL { ?person gndo:placeOfDeath/gndo:preferredNameForThePlaceOrGeographicName ?placeOfDeath }
+  OPTIONAL { ?uri gndo:dateOfBirth ?dateOfBirth  }
+  OPTIONAL { ?uri gndo:placeOfBirth/gndo:preferredNameForThePlaceOrGeographicName ?placeOfBirth }
+  OPTIONAL { ?uri gndo:dateOfDeath ?dateOfDeath }
+  OPTIONAL { ?uri gndo:placeOfDeath/gndo:preferredNameForThePlaceOrGeographicName ?placeOfDeath }
   BIND( "" as ?s1 ) .
   BIND( IF( BOUND( ?dateOfBirth ), CONCAT ( ?s1, "born in ", STR( ?dateOfBirth ), " " ), ?s1 ) as ?s2 )
   BIND( IF( BOUND( ?placeOfBirth ),CONCAT( ?s2," (", ?placeOfBirth, ") "), ?s2 ) as ?s3 )
@@ -55,8 +55,15 @@ WHERE {
   BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
 
   # collect the sameAs links, we can report these as seeAlso values
-  OPTIONAL { ?person owl:sameAs ?sameAs }
+  OPTIONAL { ?uri owl:sameAs ?sameAs }
 
 } limit 1000
 ```
 In runtime the ?query variable will be replaced by the actual search term. When you past this query in the SPARQL editor and replace ?query with "Grass" (or any other keyword you like) it you should come back with valid results.
+
+### Writing the SPARQL lookup query
+The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?query` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
+
+Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) and [gnd-person-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) are available in the `templates and examples` directory.  
+
+
