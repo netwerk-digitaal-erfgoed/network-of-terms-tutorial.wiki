@@ -66,4 +66,16 @@ The lookup query gets a URI or list of URIs as input and collects the available 
 
 Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) and [gnd-person-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) are available in the `templates and examples` directory.  
 
+### Creating the dataset defintion
+The final step for adding a new data source is writing a dataset definition that connects all the pieces. This requires that the publisher has been defined in the `publishers.jsonld` so let's start with this. In the publishers.jsonld we add the following definition to the list:
+```json
+{
+  "@id": "https://www.dnb.de/gnd",
+  "@type": "Organization",                                
+  "name": "The Integrated Authority File",
+  "alternateName": "GND"
+}
+```
+
+
 
