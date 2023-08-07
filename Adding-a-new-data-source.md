@@ -64,18 +64,90 @@ In runtime the ?query variable will be replaced by the actual search term. When 
 ### Writing the SPARQL lookup query
 The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?query` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
 
-Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) and [gnd-person-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-person-seach.rq) are available in the `templates and examples` directory.  
+Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-seach.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-lookup.rq) are available in the `templates and examples` directory.  
 
-### Creating the dataset defintion
-The final step for adding a new data source is writing a dataset definition that connects all the pieces. This requires that the publisher has been defined in the `publishers.jsonld` so let's start with this. In the publishers.jsonld we add the following definition to the list:
+### Creating the dataset definition
+The final step for adding a new data source is writing a dataset definition that connects all the pieces. The dataset refers to an id of the publisher as defined in the `publishers.jsonld`, so let's start with this. In the publishers.jsonld we add the following definition to the list:
+```json
+    {
+      "@id": "https://www.dnb.de",
+      "@type": "Organization",                                
+      "name": "German National Library",
+      "alternateName": "DNB"
+    }
+```
+An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples map`
+
+Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/dataset-template.jsonld) in the `examples map`. Below a possible setup for the GND Persons dataset is shown:
+ 
 ```json
 {
-  "@id": "https://www.dnb.de/gnd",
-  "@type": "Organization",                                
-  "name": "The Integrated Authority File",
-  "alternateName": "GND"
+  "@context": "https://schema.org/docs/jsonldcontext.jsonld",
+  "@id": "https://www.dnb.de/gnd#persons",
+  "@type": "Dataset",
+
+  "name": [ 
+    { 
+      "@language": "en", "@value": "Integrated Authority File - Persons" 
+    } 
+  ],
+  "alternateName": [
+    {
+      "@language": "en", "@value": "GND - Persons"
+    }
+  ],
+  "creator": [
+    {
+      "@id": "https://www.dnb.de"
+    }
+  ],
+  "url": [ "https://d-nb.info/gnd/" ],
+  "description": [
+    {
+      "@language": "en", "@value": "Differentiated Persons selected from Integrated Authority File (GND) maintained by the German National Library (DNB)"
+    }
+  ],
+  "distribution": [
+    {
+      "@id": "https://zbw.eu/beta/sparql/gnd/query#persons",
+      "@type": "DataDownload",
+      "contentUrl": "https://zbw.eu/beta/sparql/gnd/query",
+      "encodingFormat": "application/sparql-query",
+      "potentialAction": [
+        {
+          "@type": "SearchAction", "query": "file://catalog/queries/search/gnd-persons-search.rq"
+        },
+        {
+          "@type": "FindAction", "query": "file://catalog/queries/lookup/gnd-persons-lookup.rq"
+        },
+
+        {
+          "@type": "Action",
+          "target": {
+            "@type": "EntryPoint",
+            "actionApplication": {
+              "@id": "https://reconciliation-api.github.io/specs/latest/",
+              "@type": "SoftwareApplication"
+            },
+            "urlTemplate": "https://termennetwerk-api.netwerkdigitaalerfgoed.nl/reconcile/{distribution}"
+          }
+        }
+      ]
+    }
+  ]
 }
 ```
+This file is also available in the `examples map` with the name [gnd-persons.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons.jsonld)
 
+We now have all the pieces together for adding a new source. Copy the files to the following places in the Catalog source code:
 
+```bash
+publishers.jsonld -> network-of-terms/packages/network-of-terms-catalog/catalog/publishers.jsonld
+gnd-persons.jsonld -> network-of-terms/packages/network-of-terms-catalog/catalog/datasets/gnd-persons.jsonld
+gnd-persons-search.rq -> network-of-terms/packages/network-of-terms-catalog/catalog/queries/search/gnd-persons-search.rq
+gnd-persons-lookup.rq -> network-of-terms/packages/network-of-terms-catalog/catalog/queries/lookup/gnd-persons-lookup.rq
+```
+Restart the Graphq API en Demonstrator and you should see the following result:
+
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/a1eca05e-a9a2-4b98-bc84-8ea889040e4a)
 
