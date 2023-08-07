@@ -25,8 +25,7 @@ CONSTRUCT {
     ?uri a skos:Concept ;
        skos:prefLabel ?preferredNameForThePerson ;
        skos:altLabel ?variantNameForThePerson ;
-       skos:scopeNote ?scopeNote;
-       rdfs:seeAlso ?sameAs .
+       skos:scopeNote ?scopeNote .
 }
 WHERE {
   # use the available full text index 
@@ -53,10 +52,6 @@ WHERE {
   BIND( IF( BOUND( ?placeOfBirth ),CONCAT( ?s2," (", ?placeOfBirth, ") "), ?s2 ) as ?s3 )
   BIND( IF( BOUND( ?dateOfDeath ), CONCAT( ?s3," deceased in ", STR(?dateOfDeath)), ?s3 ) as ?s4)
   BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
-
-  # collect the sameAs links, we can report these as seeAlso values
-  OPTIONAL { ?uri owl:sameAs ?sameAs }
-
 } limit 1000
 ```
 In runtime the ?query variable will be replaced by the actual search term. When you past this query in the SPARQL editor and replace ?query with "Grass" (or any other keyword you like) it you should come back with valid results.
