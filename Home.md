@@ -9,4 +9,4 @@ This tutorial covers the following topics:
 * [Introduction to the catalog](Configuring-the-catalog)
 * [Making changes to the queries](Making-changes-to-the-queries)
 * [Adding a new data source](Adding-a-new-data-source)
-* [Run your own version of the catalog](Run-your-own-version-of-the-catalog)
+* [Setup your own catalog](Setup-your-own-catalog)
