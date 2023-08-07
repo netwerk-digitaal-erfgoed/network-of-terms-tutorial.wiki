@@ -1,4 +1,4 @@
-The Network of Terms offers a Reconciliation Service API that is compliant with [specification published by the W3C Entity Reconciliation Community Group -version 0.2](https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/). 
+The Network of Terms offers a Reconciliation Service API that is compliant with [specification published by the W3C Entity Reconciliation Community Group - version 0.2](https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/). 
 
 Through this Reconciliation Service API all the configured data sources are available for reconciliation tasks in tools like [OpenRefine](https://openrefine.org/).
 
