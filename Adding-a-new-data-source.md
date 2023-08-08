@@ -54,10 +54,12 @@ WHERE {
   BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
 } limit 1000
 ```
-In runtime the ?query variable will be replaced by the actual search term. When you past this query in the SPARQL editor and replace ?query with "Grass" (or any other keyword you like) it you should come back with valid results.
+Normally we use a ?query variable as a place holder in the SPARQL queries, this will be replaced by the actual search term during run time. When you past this query in the SPARQL editor and replace ?query variable with an actual string you want to search for and it you should come back with valid results. 
+
+In this case we use a special flavor of the ?query variable called ?virtuosoQuery. This was needed to handle multi word search phrases in a more intelligent way by wrapping each word in quotes and join them with and boolean AND clause. This was necessary because the default text:query provided by the sparql endpoint use OR logic when searching for multiple terms. 
 
 ### Writing the SPARQL lookup query
-The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?query` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
+The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?virtuosoQuery` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
 
 Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-seach.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-lookup.rq) are available in the `templates and examples` directory.  
 
