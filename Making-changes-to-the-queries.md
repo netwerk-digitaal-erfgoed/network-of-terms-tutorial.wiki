@@ -96,9 +96,15 @@ It should be noted that a loss of semantic accuracy will occur in this transform
 
 
 ### Change the query
-For demonstration purposes we will change the AAT Materials query and change the Dutch language (aat:300388256) restriction into English (aat:300388277). The file [aat-materials-with-en-labels.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/aat-materials-with-en-labels.rq) in the `example directory` shows the result. Copy this file into `catalog/queries/search` map located under the `network-of-terms/packages/network-of-terms-catalog` package. Now update the catalog/datasets/aat-materials.jsonld by changing the name of the search query as shown in [aat-materials.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/aat-materials.jsonld).
+For demonstration purposes we will change the AAT Materials query and change the Dutch language (aat:300388256) restriction into English (aat:300388277). The file [aat-materials.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/aat-materials-with-en-labels.rq) in the `example directory` shows the result. 
 
-Now start the GraphQL API server and the Demonstrator (if you haven't done so already) and search for f.e. 'wood', you should the results with English labels and descriptions as shown below. 
+Copy this file into catalog with the following command from the root of the `network-of-terms-tutorial` directory: 
+
+```
+cp examples/aat-materials.rq network-of-terms/packages/network-of-terms-catalog/catalog/queries/search/
+```
+
+Now restart the GraphQL API server and Demonstrator and search for f.e. 'wood', you should a long list of results with English labels and descriptions, looking like this one below. 
 
 ![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/4426228e-d4b2-4c34-866b-2fc902aac88a)
 
