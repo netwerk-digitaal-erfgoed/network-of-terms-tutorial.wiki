@@ -139,10 +139,10 @@ This file is also available in the `examples map` with the name [gnd-persons.jso
 We now have all the pieces together for adding a new source. Copy the files to the following places in the Catalog source code:
 
 ```bash
-publishers.jsonld -> network-of-terms/packages/network-of-terms-catalog/catalog/publishers.jsonld
-gnd-persons.jsonld -> network-of-terms/packages/network-of-terms-catalog/catalog/datasets/gnd-persons.jsonld
-gnd-persons-search.rq -> network-of-terms/packages/network-of-terms-catalog/catalog/queries/search/gnd-persons-search.rq
-gnd-persons-lookup.rq -> network-of-terms/packages/network-of-terms-catalog/catalog/queries/lookup/gnd-persons-lookup.rq
+cp examples/publishers.jsonld network-of-terms/packages/network-of-terms-catalog/catalog/publishers.jsonld
+cp examples/gnd-persons.jsonld network-of-terms/packages/network-of-terms-catalog/catalog/datasets/gnd-persons.jsonld
+cp examples/gnd-persons-search.rq network-of-terms/packages/network-of-terms-catalog/catalog/queries/search/gnd-persons-search.rq
+cp examples/gnd-persons-lookup.rq network-of-terms/packages/network-of-terms-catalog/catalog/queries/lookup/gnd-persons-lookup.rq
 ```
 Restart the Graphq API en Demonstrator and you should see the following result:
 
