@@ -7,6 +7,42 @@ Copy the files `gnd-persons.jsonld`, `gnd-persons-search.rq` and `gnd-persons-lo
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/bf284f1e-5adb-4e13-afcf-660dd66fd38e)
 
+The following instructions assume you have already installed the `network-of-terms` code, if not look at [Running the GraphQL API](Running-the-GraphQL-API). 
+
+Copy the demo-catalog into the network-of-terms-catalog package:
 ```
 cp examples/demo-catalog network-of-terms/packages/network-of-terms-catalog
+```
+
+When using the Node environment 
+```
+# change directory to GraphQL package
+cd packages/network-of-terms-graphql
+
+# set an environment variable relative to the GraphQL package to make the new catalog known to the code
+CATALOG_PATH=../network-of-terms-catalog/demo-catalog
+export CATALOG_PATH
+
+# run the server
+npm run dev
+```
+When using the docker environment:
+```
+# start the docker container
+docker compose run --service-ports --rm node
+
+# install the node modules
+npm install
+
+# change directory to GraphQL package
+cd packages/network-of-terms-graphql
+
+# set an environment variable relative to the GraphQL package to make the new catalog known to the code
+CATALOG_PATH=../network-of-terms-catalog/demo-catalog
+export CATALOG_PATH
+
+# run the server
+npm run dev
+```
+
 
