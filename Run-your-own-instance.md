@@ -9,3 +9,13 @@ Follow the instructions on these pages once you have a Node or Docker Compose ev
 
 * [Running the GraphQL API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-GraphQL-API)
 * [Running the Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-Demonstrator)
+* [Running the Reconciliation Service API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-reconciliation-service-API)
+
+For practical reasons we advise to start with copying the network-of-terms-tutorial repository and use this as the default working directory for all the next steps. All the examples will assume you have installed the software within the tutorials directory
+```
+# copy the Tutorial repository to have easy access to the example files
+git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial.git
+
+# use the Tutorial directory a starting point for the next steps
+cd network-of-terms-tutorial
+```
