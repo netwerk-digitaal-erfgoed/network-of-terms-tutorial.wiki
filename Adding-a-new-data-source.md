@@ -61,7 +61,7 @@ In this case we use a special flavor of the ?query variable called ?virtuosoQuer
 ### Writing the SPARQL lookup query
 The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?virtuosoQuery` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
 
-Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-seach.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons-lookup.rq) are available in the `templates and examples` directory.  
+Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-seach.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-lookup.rq) are available in the `examples` directory.  
 
 ### Creating the dataset definition
 The final step for adding a new data source is writing a dataset definition that connects all the pieces. The dataset refers to an id of the publisher as defined in the `publishers.jsonld`, so let's start with this. In the publishers.jsonld we add the following definition to the list:
@@ -73,9 +73,9 @@ The final step for adding a new data source is writing a dataset definition that
       "alternateName": "DNB"
     }
 ```
-An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples map`
+An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples map`
 
-Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/dataset-template.jsonld) in the `examples map`. Below a possible setup for the GND Persons dataset is shown:
+Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/dataset-template.jsonld) in the `examples map`. Below a possible setup for the GND Persons dataset is shown:
  
 ```json
 {
@@ -134,7 +134,7 @@ Now we can describe dataset itself, a good start is using the [dataset template]
   ]
 }
 ```
-This file is also available in the `examples map` with the name [gnd-persons.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/templates%20and%20examples/gnd-persons.jsonld)
+This file is also available in the `examples map` with the name [gnd-persons.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons.jsonld)
 
 We now have all the pieces together for adding a new source. Copy the files to the following places in the Catalog source code:
 
