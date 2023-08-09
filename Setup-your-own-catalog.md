@@ -38,7 +38,7 @@ npm install
 cd packages/network-of-terms-graphql
 
 # set an environment variable relative to the GraphQL package to make the new catalog known to the code
-CATALOG_PATH=../network-of-terms-catalog/demo-catalog
+CATALOG_PATH=demo-catalog
 export CATALOG_PATH
 
 # run the server
