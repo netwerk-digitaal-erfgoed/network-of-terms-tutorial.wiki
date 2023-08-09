@@ -1,4 +1,4 @@
-The Network of Terms is developed to be implemented in collection management and other systems. We try to keep track of the list of implementations. At the time of writing (August 2023) the following systems have implemented the GraphQL API: 
+The Network of Terms is developed to be integrated in collection management and other systems. We try to keep track of the list of integrations. At the time of writing (August 2023) the following systems have integrated the GraphQL API: 
 
 * [Axiell - Collections](https://www.axiell.com/solutions/product/axiell-collections/)
 * [Deventit - Atlantis](https://atlantis.deventit.nl/)
