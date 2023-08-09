@@ -16,4 +16,4 @@
   * [Setup your own catalog](Setup-your-own-catalog)
 * [Advanced Topics](Advanced-topics)
   * [Full text search](Full-text-search)
-  * Type ahead functionality
+  * [Type ahead functionality](Type-ahead-functionality)
