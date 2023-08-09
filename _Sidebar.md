@@ -14,3 +14,6 @@
   * [Making changes to the queries](Making-changes-to-the-queries)
   * [Adding a new data source](Adding-a-new-data-source)
   * [Setup your own catalog](Setup-your-own-catalog)
+* Advanced Topics
+  * Full text search
+  * Type ahead functionality
