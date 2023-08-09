@@ -9,9 +9,9 @@ Copy the files `gnd-persons.jsonld`, `gnd-persons-search.rq` and `gnd-persons-lo
 
 The following instructions assume you have already installed the `network-of-terms` code, if not look at [Running the GraphQL API](Running-the-GraphQL-API). 
 
-Copy the demo-catalog into the network-of-terms-catalog package:
+Copy (recursive) the demo-catalog into the network-of-terms-catalog package:
 ```
-cp examples/demo-catalog network-of-terms/packages/network-of-terms-catalog
+cp -r examples/demo-catalog network-of-terms/packages/network-of-terms-catalog
 ```
 
 When using the Node environment 
