@@ -1,7 +1,7 @@
 * [Home](Home)
 
 * [Goal and purpose](Goal-and-purpose-of-the-Network-of-Terms)
-* [Current integrations](Integrations)
+* [Current system integrations](Integrations)
 * [Main components](Main-components)
   * [GraphQL API](GraphQL-API)
   * [Demonstrator](Demonstrator)
