@@ -3,7 +3,7 @@ Welcome to this tutorial for learning more about the functionality and use of th
 This tutorial covers the following topics:
 
 * [Goal and purpose of the Network of Terms](Goal-and-purpose-of-the-Network-of-Terms)
-* [Current implementations](Implementations)
+* [Current systems integrations](Integrations)
 * [Main components](Main-Components)
 * [Run your own Network of Terms instance](Run-your-own-instance)
 * [Introduction to the catalog](Configuring-the-catalog)
