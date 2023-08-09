@@ -8,4 +8,4 @@ The picture below shows an overview of the main data flow.
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/1956c832-9979-4038-86ba-8cea53097368)
 
-The Network of Terms queries multiple SPARQL endpoints in real time. In order to keep the response times low we strongly advices to use the full text search capabilities of the individual endpoints. The way do this is depended on the triplestore software (like Virtuoso, GraphDB, Fuseki etc) and can even be configured differently for each implementation. Try to find some documentation or examples for full text querying published by the source provider or contact the source provider for more details.    
+The Network of Terms queries multiple SPARQL endpoints in real time. To keep the response times low optimization of the queries is an important topic. See the [Advanced Topics] section to learn more about this.     
