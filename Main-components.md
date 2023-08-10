@@ -8,3 +8,5 @@ All of these use a central [Catalog](Configuring-the-catalog) component that des
 The software is written in TypeScript and requires developer skills to make changes. Changes to the Catalog however can be done by anybody who is familiar with making changes to JSON-objects and SPARQL-queries and requires no advanced programming skills. 
 
 Following the instructions in this tutorial should make it possible to run your local version of the Network of Terms configured with your own choice of terminology sources.  
+
+<html><div align="right"><a href="./GraphQL-API">Next section</a></div></html>
