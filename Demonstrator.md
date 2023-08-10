@@ -25,3 +25,5 @@ When querying data sources that describe hierarchical data (narrower/broader ter
 
 ### Source code
 The source code of the demonstrator can be found in the [network-of-terms-demo repository](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-demo). 
+
+<html><div align="right"><a href="./Reconciliation-Service-API">Next section</a></div></html>
