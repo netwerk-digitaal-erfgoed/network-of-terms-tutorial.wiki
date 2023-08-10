@@ -1,5 +1,5 @@
 ### Requirements for data sources
-A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried in through a SPARQL endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a SPARQL endpoint. 
+A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried via a SPARQL endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a SPARQL endpoint. 
 
 In a special case, Geonames, we toke the responsibility ourself of harvesting, mapping an running a SPARQL endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
 
