@@ -110,5 +110,5 @@ Now restart the GraphQL API server and Demonstrator and search for f.e. 'wood', 
 
 _Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all available languages._ 
 
-
+<html><div align="right"><a href="./Adding-a-new-data-source">Next section</a></div></html>
 
