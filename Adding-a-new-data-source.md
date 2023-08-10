@@ -1,16 +1,16 @@
 ### Requirements for data sources
-A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried in through a sparql endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a sparql endpoint. 
+A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried in through a SPARQL endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a SPARQL endpoint. 
 
-In a special case, Geonames, we toke the responsibility ourself of harvesting, mapping an running a sparql endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
+In a special case, Geonames, we toke the responsibility ourself of harvesting, mapping an running a SPARQL endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
 
 ### Writing the SPARQL search query
-The most difficult (and fun part) of adding a new source is writing the SPARQL query for searching form terms. This is interactive process that is the easiest when done directly on the sparql endpoint of the source, or often more convenient, using the [Yasgui sparql editor](http://yasgui.triply.cc/). The best way to start with writing a query is off course trying to find an [existing query in the Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-catalog/catalog/queries/search) that performs a similar task. 
+The most difficult (and fun part) of adding a new source is writing the SPARQL query for searching for terms. This is interactive process that is the easiest when done directly on the SPARQL endpoint of the source, or often more convenient, using the [Yasgui SPARQL editor](http://yasgui.triply.cc/). The best way to start with writing a query is of course trying to find an [existing query in the Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-catalog/catalog/queries/search) that performs a similar task. 
 
 First of all concentrate on the selection of the data, use the `SELECT * WHERE { }` structure to find learn about the data. Look at the available classes in the data and determine the most relevant to use. 
 
-As an example we will create a new query to search for names in the [Integrated Authority File (GND)](https://www.dnb.de/EN/Professionell/Standardisierung/GND/gnd_node.html) of the German National Library (DNB). Although the DNB does not offer an sparql endpoint, we found [a beta version offered by ZBW](https://zbw.eu/beta/sparql-lab/about/), the address of the sparql endpoint is: `https://zbw.eu/beta/sparql/gnd/query`
+As an example we will create a new query to search for names in the [Integrated Authority File (GND)](https://www.dnb.de/EN/Professionell/Standardisierung/GND/gnd_node.html) of the German National Library (DNB). Although the DNB does not offer an SPARQL endpoint, we found [a beta version offered by ZBW](https://zbw.eu/beta/sparql-lab/about/), the address of the SPARQL endpoint is: `https://zbw.eu/beta/sparql/gnd/query`
 
-The following basic query searches the GND for persons names. See the comments in the query for more details.
+The following basic query searches the GND for person names. See the comments in the query for more details.
 
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -54,12 +54,12 @@ WHERE {
   BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
 } limit 1000
 ```
-Normally we use a ?query variable as a place holder in the SPARQL queries, this will be replaced by the actual search term during run time. When you past this query in the SPARQL editor and replace ?query variable with an actual string you want to search for and it you should come back with valid results. 
+Normally we use a `?query` variable as a place holder in the SPARQL queries, this will be replaced by the actual search term during run time. When you past this query in the SPARQL editor and replace `?query` variable with an actual string you want to search for and it you should come back with valid results. 
 
-In this case we use a special flavor of the ?query variable called ?virtuosoQuery. This was needed to handle multi word search phrases in a more intelligent way by wrapping each word in quotes and join them with and boolean AND clause. This was necessary because the default text:query provided by the sparql endpoint use OR logic when searching for multiple terms. 
+In this case we use a special flavor of the `?query` variable called `?virtuosoQuery`. This was needed to handle multi word search phrases in a more intelligent way by wrapping each word in quotes and join them with and boolean AND clause. This was necessary because the default text:query provided by the SPARQL endpoint use OR logic when searching for multiple terms. 
 
 ### Writing the SPARQL lookup query
-The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?virtuosoQuery` is replaced with `VALUES ?uri { ?uris }`. At runtime the ?uris is replaced with the list of URIs to collect data for. 
+The lookup query gets a URI or list of URIs as input and collects the available data. Writing this query is trivial, instead of searching in the full text index as done above we just specify which values are valid for the result set, so `?uri text:query ?virtuosoQuery` is replaced with `VALUES ?uri { ?uris }`. At runtime the `?uris` is replaced with the list of URIs to collect data for. 
 
 Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-search.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-lookup.rq) are available in the `examples` directory.  
 
@@ -144,7 +144,7 @@ cp examples/gnd-persons.jsonld network-of-terms/packages/network-of-terms-catalo
 cp examples/gnd-persons-search.rq network-of-terms/packages/network-of-terms-catalog/catalog/queries/search/gnd-persons-search.rq
 cp examples/gnd-persons-lookup.rq network-of-terms/packages/network-of-terms-catalog/catalog/queries/lookup/gnd-persons-lookup.rq
 ```
-Restart the Graphq API en Demonstrator and you should see the following result:
+Restart the GraphQL API en Demonstrator and you should see the following result:
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/a1eca05e-a9a2-4b98-bc84-8ea889040e4a)
 
