@@ -86,7 +86,7 @@ query {
 ```
 
 ### Timeout handling
-Because the Network of Terms executes federated queries over external sources response times are depended on the performance of remote sparql endpoints. To keep control over the process, a timeout interval can be specified in the query. In the result array the actual measured response times are given back. 
+Because the Network of Terms executes federated queries over external sources response times depend on the performance of remote sparql endpoints. To keep control over the process, a timeout interval can be specified in the query. The actual measured response times are included in the result array. 
 
 When the timeout limit is hit an error message is set, in this case the reported response times are based on the timeout limit and the time spent on internal processing. 
 
