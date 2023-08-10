@@ -6,5 +6,5 @@ In this part we will share some information about the more complex details of th
 
 * [Type ahead functionality](Type-ahead-functionality)
 
-
+<html><div align="right"><a href="./Full-text-search">Next section</a></div></html>
  
