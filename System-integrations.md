@@ -12,3 +12,4 @@ The Network of Terms is developed to be integrated in collection management and 
 
 Please mail to tech@netwerkdigitaalerfgoed.nl for inquires or updates on this list.
 
+<html><div align="right"><a href="./Main-components">Next section</a></div></html>
