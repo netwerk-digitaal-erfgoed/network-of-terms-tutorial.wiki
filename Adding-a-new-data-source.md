@@ -148,3 +148,4 @@ Restart the GraphQL API en Demonstrator and you should see the following result:
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/a1eca05e-a9a2-4b98-bc84-8ea889040e4a)
 
+<html><div align="right"><a href="./Setup-your-own-catalog">Next section</a></div></html>
