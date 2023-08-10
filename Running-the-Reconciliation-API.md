@@ -50,3 +50,5 @@ It talks a short while to start the server, when it is up you see a message that
 The reconciliation endpoints will be available at `http://localhost:3123/reconcile/{distribution URI}`, for example http://localhost:3123/reconcile/https://data.netwerkdigitaalerfgoed.nl/rkd/rkdartists/sparql.
 
 You can use these local endpoints now for your refinement process as described in the section [Reconciliation Service API](Reconciliation-Service-API). 
+
+<html><div align="right"><a href="./Configuring-the-catalog">Next section</a></div></html>
