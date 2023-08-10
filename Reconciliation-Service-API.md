@@ -46,7 +46,8 @@ The following screenshots show a reconcile process with above data source in Ope
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/f8ece343-3956-480d-869e-207aaa8cfa18)
 
-* make sure that the options are according to this screenshot:  
+* make sure that the options are according to this screenshot:
+
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/01aac5f2-d2d1-4a50-a4c4-86a347972abb)
 
 * be sure to check the 'Reconcile against no particular type' option (otherwise you will get no results)
