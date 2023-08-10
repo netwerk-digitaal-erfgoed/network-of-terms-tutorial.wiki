@@ -19,3 +19,5 @@ git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial.
 # use the Tutorial directory a starting point for the next steps
 cd network-of-terms-tutorial
 ```
+
+<html><div align="right"><a href="./Running-the-GraphQL-API">Next section</a></div></html>
