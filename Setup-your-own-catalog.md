@@ -46,4 +46,5 @@ export CATALOG_PATH
 npm run dev
 ```
 
+<html><div align="right"><a href="./Advanced-topics">Next section</a></div></html>
 
