@@ -136,3 +136,5 @@ _Note: When running the Reconciliation Service in a local setting the `urlTempla
 Have a look at [the original dataset definition](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/datasets/aat-materials.jsonld) used for this example to get a better idea of the final result. 
 
 The SPARQL queries that are referenced in this JSONLD file ([aat-materials.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq), [aat.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/lookup/aat.rq)) will be explained in [the next section](Making-changes-to-the-queries) where we start playing around with them.
+
+<html><div align="right"><a href="./Making-changes-to-the-queries">Next section</a></div></html>
