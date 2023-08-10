@@ -1,4 +1,11 @@
+### About GraphQL
+
+[GraphQL](https://en.wikipedia.org/wiki/GraphQL) is a query language for APIs, and a runtime for executing those queries using a type system based on the definition pf the data. It was developed by Facebook in 2012 and was released as an open-source project in 2015. GraphQL provides a more efficient, flexible, and powerful alternative to the traditional REST API.
+
+Unlike REST where you have to hit different endpoints to get various pieces of data, with GraphQL, you send a query to a single endpoint specifying exactly what you need, and you'll get exactly that. This means less over-fetching and under-fetching of data. You can query a GraphQL schema for details about itself. This aids in auto-generating documentation and creating dynamic clients. Thanks to its introspective nature, there are developer tools available like GraphiQL, which can be used as a playground.
+
 ### Playground
+
 To get familiar with the GraphQL API itself a [GraphQL Playground](https://termennetwerk-api.netwerkdigitaalerfgoed.nl/graphiql#) is available. The Playground opens with the following screen
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/79cdb468-9caa-4004-8417-7ecde542d5ea)
