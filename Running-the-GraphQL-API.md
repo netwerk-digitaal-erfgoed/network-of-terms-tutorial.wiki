@@ -48,3 +48,5 @@ npm run dev
 It talks a short while to start the server, when it is up you see a message that says "Server listening at http://0.0.0.0:3123".
 
 Open your browser and go to http://localhost:3123/, you should see the GraphQL Playground. You are now running the API on local machine! 
+
+<html><div align="right"><a href="./Running-the-demonstrator">Next section</a></div></html>
