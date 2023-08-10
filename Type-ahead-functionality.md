@@ -2,3 +2,4 @@ A strong user requirement is the ability to support type ahead / autocompletion 
 
 A more back-end oriented approach for supporting type ahead functionality with distributed sources is explored with Ghent University building on the Linked Data Fragments technology. The basic idea is that linked data endpoints support navigation through linked fragments of the data. We have run an experiment with using this as an alternative to SPARQL endpoints. See for an [Autocompletion demo](https://tree.linkeddatafragments.org/demo/autocompletion/) based on the [Tree/LDES approach](https://tree.linkeddatafragments.org/). 
 
+![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/308f978a-3163-4667-a193-c31c55c2509f)
