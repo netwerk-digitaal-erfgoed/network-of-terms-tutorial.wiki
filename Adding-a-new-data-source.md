@@ -73,9 +73,9 @@ The final step for adding a new data source is writing a dataset definition that
       "alternateName": "DNB"
     }
 ```
-An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples map`
+An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples` directory.
 
-Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/dataset-template.jsonld) in the `examples map`. Below a possible setup for the GND Persons dataset is shown:
+Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/dataset-template.jsonld) in the `examples` directory. Below a possible setup for the GND Persons dataset is shown:
  
 ```json
 {
@@ -134,7 +134,7 @@ Now we can describe dataset itself, a good start is using the [dataset template]
   ]
 }
 ```
-This file is also available in the `examples map` with the name [gnd-persons.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons.jsonld)
+This file is also available in the `examples` directory with the name [gnd-persons.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons.jsonld)
 
 We now have all the pieces together for adding a new source. Copy the files to the following places in the Catalog source code:
 
