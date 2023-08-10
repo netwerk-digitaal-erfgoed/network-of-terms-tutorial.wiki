@@ -10,3 +10,6 @@ This tutorial covers the following topics:
 * [Making changes to the queries](Making-changes-to-the-queries)
 * [Adding a new data source](Adding-a-new-data-source)
 * [Setup your own catalog](Setup-your-own-catalog)
+
+
+[Next section](Goal-and-purpose-of-the-Network-of-Terms)
