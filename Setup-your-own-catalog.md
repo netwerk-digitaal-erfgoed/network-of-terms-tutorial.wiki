@@ -1,4 +1,4 @@
-#Creating your own catalog
+# Creating your own catalog
 
 Copy the `empty-catalog` structure in the examples directory to your new catalog f.e. `demo-catalog`. 
 
