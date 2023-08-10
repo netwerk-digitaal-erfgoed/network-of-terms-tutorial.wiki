@@ -1,3 +1,5 @@
+#Creating your own catalog
+
 Copy the `empty-catalog` structure in the examples directory to your new catalog f.e. `demo-catalog`. 
 
 Create the publishers.jsonld with only the data for DNB as we used in the [previous section](Adding-a-new-data-source).
