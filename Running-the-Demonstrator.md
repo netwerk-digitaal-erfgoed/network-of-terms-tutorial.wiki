@@ -36,3 +36,5 @@ It talks a short while to start the server, when it is up you a screen like this
 Take note of the exact port number, when running multiple docker containers this could differ from the port number used in this example. Open your browser and go to http://localhost:{port-number}/, you should see the Demonstrator client.
 
 If you have already started the GraphQL API the list for terminology sources should show all the available sources.  
+
+<html><div align="right"><a href="./Running-the-Reconciliation-API">Next section</a></div></html>
