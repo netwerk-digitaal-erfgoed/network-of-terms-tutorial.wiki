@@ -12,4 +12,4 @@ This tutorial covers the following topics:
 * [Setup your own catalog](Setup-your-own-catalog)
 
 
-<div style="text-align: right">[Next section](Goal-and-purpose-of-the-Network-of-Terms)</div>
+<html><div align="right"><a href="./Goal-and-purpose-of-the-Network-of-Terms">Next section</a></div></html>
