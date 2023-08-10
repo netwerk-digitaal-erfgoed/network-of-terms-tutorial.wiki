@@ -25,7 +25,7 @@ A JSON-object is returned with an array of sources with a name, URI and descript
 > _When editing the field list of the query you will notice a type ahead function that shows all available fields for the current context. You can use this to explore the additional data available in the API._
 
 ### Query a single source
-In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will use the URI of the 'Muziek: personen en groepen' source in the following search query
+In order to replicate the search query used in the [Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Demonstrator) section we will use the URI of the 'Muziek: personen en groepen' (=Dutch for 'Music: persons and groups') source in the following search query
 
 ```graphql
 # Query a specific source 
