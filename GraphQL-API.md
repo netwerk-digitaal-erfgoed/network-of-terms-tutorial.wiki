@@ -163,3 +163,5 @@ The relation between URI and source is configured statically in the Catalog base
 
 ### Source code
 The source of the GraphQL API can be found in the [graphql package of the network-of-terms repository](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-graphql). 
+
+<html><div align="right"><a href="./Demonstrator">Next section</a></div></html>
