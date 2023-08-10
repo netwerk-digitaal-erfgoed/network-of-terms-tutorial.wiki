@@ -57,4 +57,4 @@ The result should look like this:
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/2c4f75e1-00b0-4a99-b884-c7ffaf4908a6)
 
- 
+ <html><div align="right"><a href="./Run-your-own-instance">Next section</a></div></html>
