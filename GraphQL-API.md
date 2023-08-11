@@ -40,7 +40,6 @@ query {
   terms(
     sources: ["https://data.muziekweb.nl/MuziekwebOrganization/Muziekweb/sparql/Muziekweb#mw-personengroepen"]
     query: "Pink Floyd"
-    queryMode:OPTIMIZED
   ) {
     source {
       uri
@@ -57,8 +56,6 @@ query {
   }
 }
 ```
-
-> _Note: the queryMode:OPTIMIZED flag is set to activate a preprocessor that handles diacritics and other special cases, in the near future this will be the default mode of operation._ 
 
 The result is a list of matching terms described with a URI, prefLabel and scopeNote. 
 
