@@ -48,6 +48,8 @@ export CATALOG_PATH
 npm run dev
 ```
 
-In the `examples` directory you find other catalog definitions such as a catalog with terminology sources available through the [ZBW (Leibniz Information Centre for Economics) Linked Data space](http://zbw.eu/beta/sparql-lab/about/) and a demo for DBpedia sources (Places, Persons), run against the old [TriplyDB DBpedia](https://triplydb.com/DBpedia-association/dbpedia) version. 
+In the `examples` directory you find other catalog definitions such as:
+* zbw-catalog: a catalog with terminology sources available through the [ZBW (Leibniz Information Centre for Economics) Linked Data space](http://zbw.eu/beta/sparql-lab/about/)
+* dbpedia-catalog: a demo for DBpedia sources (Places, Persons), run against the old [TriplyDB DBpedia](https://triplydb.com/DBpedia-association/dbpedia) version. 
 <html><div align="right"><a href="./Advanced-topics">Next section</a></div></html>
 
