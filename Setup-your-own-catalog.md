@@ -50,6 +50,7 @@ npm run dev
 
 In the `examples` directory you find other catalog definitions such as:
 * zbw-catalog: a catalog with terminology sources available through the [ZBW (Leibniz Information Centre for Economics) Linked Data space](http://zbw.eu/beta/sparql-lab/about/)
-* dbpedia-catalog: a demo for DBpedia sources (Places, Persons), run against the old [TriplyDB DBpedia](https://triplydb.com/DBpedia-association/dbpedia) version. 
+* dbpedia-catalog: a demo for DBpedia sources (Places, Persons), run against the old [TriplyDB DBpedia](https://triplydb.com/DBpedia-association/dbpedia) version.
+* semopenalex-catalog: a demo for the SemOpenAlex resources (Concepts, Authors, Works) available at https://semopenalex.org/
 <html><div align="right"><a href="./Advanced-topics">Next section</a></div></html>
 
