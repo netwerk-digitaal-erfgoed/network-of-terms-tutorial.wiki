@@ -1,4 +1,6 @@
-Welcome to this tutorial for learning more about the functionality and use of the Network of Terms. 
+Welcome to this tutorial for learning more about the functionality and use of the software components of the Network of Terms. 
+
+This tutorial contains links to the NDE Network of Terms _service_, a live, Dutch implementation of the Network of Terms _software_. With this open-source Network of Terms _software_ you can run your own country of domain specific Network of Terms _service_.
 
 This tutorial covers the following topics:
 
