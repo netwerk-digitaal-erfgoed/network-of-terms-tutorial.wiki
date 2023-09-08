@@ -8,4 +8,6 @@ The picture below shows an overview of the main data flow.
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-workshop/assets/8688107/1956c832-9979-4038-86ba-8cea53097368)
 
-The Network of Terms queries multiple SPARQL endpoints in real time. To keep the response times low optimization of the queries is an important topic. See the [Advanced Topics](Advanced-topics) section to learn more about this.     
+The Network of Terms queries multiple SPARQL endpoints in real time. To keep the response times low optimization of the queries is an important topic. See the [Advanced Topics](Advanced-topics) section to learn more about this.
+
+<html><div align="right"><a href="./System-integrations">Next section</a></div></html>  
