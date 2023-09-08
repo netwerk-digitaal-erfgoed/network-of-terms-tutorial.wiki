@@ -6,7 +6,7 @@
   * [GraphQL API](GraphQL-API)
   * [Demonstrator](Demonstrator)
   * [Reconciliation Service API](Reconciliation-Service-API)
-* [Run your own Network of Terms instance](Run-your-own-instance)
+* [Run your own instance](Run-your-own-instance)
   * [Running the GraphQL API](Running-the-GraphQL-API)
   * [Running the Demonstrator](Running-the-Demonstrator)
   * [Running the Reconcilation Service API](Running-the-Reconciliation-API)
