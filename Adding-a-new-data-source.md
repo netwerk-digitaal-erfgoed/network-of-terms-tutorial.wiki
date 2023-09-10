@@ -1,7 +1,7 @@
 ### Requirements for data sources
-A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried via a SPARQL endpoint. In the context of the Dutch Digital Heritage Network we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a SPARQL endpoint. 
+A next step in changing the Network of Terms configuration to fit your purpose is adding a new data source. It is required that the data can be queried via a SPARQL endpoint. In the context of the Dutch Digital Heritage Network (NDE) we work together with other organizations to help them to publish their data as Linked Data. In some cases we (temporarily) provide facilities to publish the data in a SPARQL endpoint. Using the Network of Terms software and a Catalog configured for Dutch heritage, the NDE provides the NDE Network of Terms service.
 
-In a special case, Geonames, we took the responsibility ourself of harvesting, mapping an running a SPARQL endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in rdf) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
+In a special case, Geonames, we took the responsibility ourself of harvesting, mapping and running a SPARQL endpoint with a selection of the data as Linked Data (see our [Geonames harverster](https://github.com/netwerk-digitaal-erfgoed/geonames-harvester) for details). The resources are available online (even in RDF) and provided in a stable way by Geonames, so we only needed some supporting infrastructure to enable searching in the data.
 
 ### Writing the SPARQL search query
 The most difficult (and fun part) of adding a new source is writing the SPARQL query for searching for terms. This is interactive process that is the easiest when done directly on the SPARQL endpoint of the source, or often more convenient, using the [Yasgui SPARQL editor](http://yasgui.triply.cc/). The best way to start with writing a query is of course trying to find an [existing query in the Catalog](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/tree/master/packages/network-of-terms-catalog/catalog/queries/search) that performs a similar task. 
@@ -64,7 +64,7 @@ The lookup query gets a URI or list of URIs as input and collects the available 
 Both queries [gnd-person-search.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-search.rq) and [gnd-persons-lookup.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/gnd-persons-lookup.rq) are available in the `examples` directory.  
 
 ### Creating the dataset definition
-The final step for adding a new data source is writing a dataset definition that connects all the pieces. The dataset refers to an id of the publisher as defined in the `publishers.jsonld`, so let's start with this. In the publishers.jsonld we add the following definition to the list:
+The final step for adding a new data source is writing a dataset definition that connects all the pieces. The dataset refers to an id of the publisher as defined in the `publishers.jsonld`, so let's start with this. In the publishers.jsonld file we add the following definition to the list:
 ```json
     {
       "@id": "https://www.dnb.de",
@@ -75,7 +75,7 @@ The final step for adding a new data source is writing a dataset definition that
 ```
 An updated version of the [publishers.jsonld](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/publishers.jsonld) with the additional definition for the DNB is available in the `examples` directory.
 
-Now we can describe dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/dataset-template.jsonld) in the `examples` directory. Below a possible setup for the GND Persons dataset is shown:
+Now we can describe the dataset itself, a good start is using the [dataset template](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/dataset-template.jsonld) in the `examples` directory. A possible setup for the GND Persons dataset could be:
  
 ```json
 {
