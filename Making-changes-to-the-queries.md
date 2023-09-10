@@ -106,7 +106,7 @@ Now restart the GraphQL API server and Demonstrator and search for the term 'woo
 
 ![image](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/4426228e-d4b2-4c34-866b-2fc902aac88a)
 
-_Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all available languages._ 
+_Note: you will see the similar results when you search with the Dutch word 'hout'. This is because the full text search index has indexed the labels in all available languages. Check the source to see which languages are available._ 
 
 <html><div align="right"><a href="./Adding-a-new-data-source">Next section</a></div></html>
 
