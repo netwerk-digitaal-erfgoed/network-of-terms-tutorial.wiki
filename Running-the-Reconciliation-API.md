@@ -1,8 +1,6 @@
-### Running the Reconciliation Service API
+Follow the following steps to run the Reconciliation Service API of the Network of Terms. 
 
-Follow the following steps for running the Reconciliation Service API. 
-
-Instructions for running the software in a Node environment: 
+Instructions for running the software in a **Node environment**: 
 ```bash
 # download a copy of the software
 git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms.git
@@ -21,7 +19,7 @@ cd packages/network-of-terms-reconciliation
 npm run dev
 ```
 
-Instructions for running the server in a Docker environment: 
+Instructions for running the server in a **Docker environment**: 
 ```bash
 # download a copy of the software
 git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms.git
@@ -41,13 +39,12 @@ npm install
 # change directory to Reconciliation package
 cd packages/network-of-terms-reconciliation
 
-
 # start the server
 npm run dev
 ``` 
-It talks a short while to start the server, when it is up you see a message that says "Server listening at http://0.0.0.0:3123".
+It takes a short while to start the server, when it is up you see a message that says `Server listening at http://0.0.0.0:3123`.
 
-The reconciliation endpoints will be available at `http://localhost:3123/reconcile/{distribution URI}`, for example http://localhost:3123/reconcile/https://data.netwerkdigitaalerfgoed.nl/rkd/rkdartists/sparql.
+The reconciliation endpoints will be available at `http://localhost:3123/reconcile/{distribution URI}`, for example [http://localhost:3123/reconcile/https://data.netwerkdigitaalerfgoed.nl/rkd/rkdartists/sparql](http://localhost:3123/reconcile/https://data.netwerkdigitaalerfgoed.nl/rkd/rkdartists/sparql).
 
 You can use these local endpoints now for your refinement process as described in the section [Reconciliation Service API](Reconciliation-Service-API). 
 
