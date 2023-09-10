@@ -10,6 +10,6 @@ The Network of Terms is developed to be integrated in collection management and 
 * [LDWizard/Heritage](https://github.com/netwerk-digitaal-erfgoed/LDWizard-ErfgoedWizard) (open source)
 * [Mark Lindeman - VSCode Termennetwerk Extension](https://marketplace.visualstudio.com/items?itemName=MarkLindeman.vsc-extension-termennetwerk) (open source)
 
-Please mail to tech@netwerkdigitaalerfgoed.nl for inquires or updates on this list.
+Please mail to tech@netwerkdigitaalerfgoed.nl for inquiries or updates on this list.
 
 <html><div align="right"><a href="./Main-components">Next section</a></div></html>
