@@ -1,6 +1,6 @@
 ### Introduction to the Catalog
 
-The Catalog is the core component of the Network of Terms. Adding new terminology sources to the Network of Terms is only a matter of making changes to the Catalog configuration. **No changes of the code itself are necessary**. The Catalog only exists of files containing JSON-LD objects or SPARQL queries.   
+The Catalog is the core component of the Network of Terms. Adding new terminology sources to the Network of Terms is only a matter of making changes to the Catalog configuration. **No changes of the code itself are necessary!** The Catalog only exists of files containing JSON-LD objects or SPARQL queries.   
 
 To make changes to the Catalog it is important to understand the structure and data model behind it. 
 
@@ -23,7 +23,7 @@ The image below pictures the data model of the Catalog describing the classes an
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/72b74bb4-bb68-46cf-b12e-eea0383c910b)
 
 ### Definition of dataset publishers
-Every publisher of a dataset needs to have a unique id defined in the `publishers.jsonld`. The linked data in this file is based on the Schema.org vocabulary. Below is an example showing the purpose of the fields, followed by a real example from the current configuration.
+Every publisher of a dataset needs to have a unique id defined in the `publishers.jsonld`. The linked data in this file is based on the Schema.org vocabulary. Below is an example showing the purpose of the fields as values, followed by a real example from the Getty source.
 
 ```json
 {
@@ -49,18 +49,15 @@ Every publisher of a dataset needs to have a unique id defined in the `publisher
 ```
 
 ### Definition of datasets
-For each terminology source that is connected to the Network of Terms a dataset description is needed. Each dataset description is described in a separate file for each source using the Schema.org vocabulary. Typically these files are located in the `./datasets` directory. As the data model shows, the dataset description describes to important types: the `Dataset` and the `Datadownload`. 
+For each terminology source that is connected to the Network of Terms a dataset description is needed. Each dataset description is described in a separate file for each source using the Schema.org vocabulary. Typically these files are located in the `./datasets` directory. As the data model shows, the dataset description describes the important types `Dataset` and `Datadownload`. 
 
-The definition of the for the `Dataset` consists of the following entries:
+The definition of the `Dataset` consists of the following entries (the values contain descriptions in this example):
 
 ```json
 {
   "@context": "https://schema.org/docs/jsonldcontext.jsonld",
-
   "@id": "UNIQUE IDENTIFIER FOR THE DATASET A REAL URI OR MINTED VERSION, EXAMPLE: http://vocab.getty.edu/aat/materials",
-
   "@type": "FIXED VALUE: Dataset",
-
   "name": [
     {
       "@language": "LANGUAGE CODE: nl, en, other..",
@@ -93,19 +90,15 @@ The definition of the for the `Dataset` consists of the following entries:
 }
 ```
 
-_Note: The `url` definition determines the behaviour of the lookup function. In this example url is defined as the `http://vocab.getty.edu/aat/`. All lookup queries for URIs that start with this prefix will be executed on the sparql endpoint belonging to this data source._  
+_Note: The `url` definition determines the behaviour of the lookup function. In this example url is defined as `http://vocab.getty.edu/aat/`. All lookup queries for URIs that start with this prefix will be executed on the sparql endpoint belonging to this data source._  
 
 The second part of the dataset description defines the `DataDownload`, this is the critical part and should be defined carefully.
 ```json
     {
       "@id": "UNIQUE ID FOR THIS DATA DOWNLOAD ENDPOINT, CAN BE A MINTED URI, EXAMPLE: http://vocab.getty.edu/aat/sparql/materials",
-
       "@type": "FIXED VALUE: DataDownload",
-
       "contentUrl": "URL OF THE SPARQL ENDPOINT - SHOULD EXISTS!, EXAMPLE: http://vocab.getty.edu/sparql",
-
       "encodingFormat": "FIXED VALUE: application/sparql-query",
-
       "potentialAction": [
         {
           "@type": "FIXED VALUE: SearchAction",
@@ -115,7 +108,6 @@ The second part of the dataset description defines the `DataDownload`, this is t
           "@type": "FIXED VALUE: FindAction",
           "query": "PATH TO THE SPARQL QUERY FOR FINDING URI DEFINITIONS IN THE DATA SOURCE, EXAMPLE: file://catalog/queries/lookup/aat.rq"
         },
-
         {
           "//comment": "USE THE VALUES BELOW FOR ALL DATA SOURCE - DO NOT MODIFY, IT GENERATES THE RECONCILIATION SERVICE ENDPOINT FOR EACH SOURCE",
           "@type": "Action",
@@ -135,6 +127,6 @@ _Note: When running the Reconciliation Service in a local setting the `urlTempla
 
 Have a look at [the original dataset definition](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/datasets/aat-materials.jsonld) used for this example to get a better idea of the final result. 
 
-The SPARQL queries that are referenced in this JSONLD file ([aat-materials.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq), [aat.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/lookup/aat.rq)) will be explained in [the next section](Making-changes-to-the-queries) where we start playing around with them.
+The SPARQL queries that are referenced in this JSON-LD file ([aat-materials.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/search/aat-materials.rq), [aat.rq](https://github.com/netwerk-digitaal-erfgoed/network-of-terms/blob/master/packages/network-of-terms-catalog/catalog/queries/lookup/aat.rq)) will be explained in [the next section](Making-changes-to-the-queries) where we start playing around with them.
 
 <html><div align="right"><a href="./Making-changes-to-the-queries">Next section</a></div></html>
