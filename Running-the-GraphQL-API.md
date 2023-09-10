@@ -1,4 +1,4 @@
-Follow the following steps to run the GraphQL API. 
+Follow the following steps to run the GraphQL API of the Network of Terms. 
 
 Instructions for running the software in a **Node environment**: 
 ```bash
