@@ -1,8 +1,6 @@
-### Running the GraphQL API
+Follow the following steps to run the GraphQL API. 
 
-Follow the following steps for running the GraphQL API. 
-
-Instructions for running the software in a Node environment: 
+Instructions for running the software in a **Node environment**: 
 ```bash
 # download a copy of the software
 git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms.git
@@ -21,7 +19,7 @@ cd packages/network-of-terms-graphql
 npm run dev
 ```
 
-Instructions for running the server in a Docker environment: 
+Instructions for running the server in a **Docker environment**: 
 ```bash
 # download a copy of the software
 git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms.git
@@ -41,12 +39,11 @@ npm install
 # change directory to GraphQL package
 cd packages/network-of-terms-graphql
 
-
 # start the server
 npm run dev
 ``` 
-It talks a short while to start the server, when it is up you see a message that says "Server listening at http://0.0.0.0:3123".
+It takes a short while to start the server, when it is up you'll see a message that says `Server listening at http://0.0.0.0:3123`.
 
-Open your browser and go to http://localhost:3123/, you should see the GraphQL Playground. You are now running the API on local machine! 
+Open your browser and go to [http://localhost:3123/](http://localhost:3123/), you should see the GraphQL Playground. You are now running the API on your local machine! 
 
 <html><div align="right"><a href="./Running-the-demonstrator">Next section</a></div></html>
