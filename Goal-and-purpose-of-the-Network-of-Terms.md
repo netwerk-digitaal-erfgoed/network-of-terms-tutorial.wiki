@@ -1,4 +1,4 @@
-The Network of Terms is developed as a simple search API to query one or more terminology sources. To build meaningful linked data we want URIs instead of strings in our data. To find the best matching URIs for our string we query external sources like the Getty AAT, Wikidata, EuroVoc or any other terminology source configured for searching with the Network of Terms. 
+The Network of Terms is developed as a simple search API to query one or more terminology sources. To build meaningful linked data we want URIs instead of strings in our data. To find the best matching URIs for our strings we query external sources like the Getty AAT, Wikidata, EuroVoc or any other terminology source configured for searching with the Network of Terms. 
 
 The Network of Terms uses realtime federation technology (based on the [Comunica Framework](https://comunica.dev/)) to query a selection of sources. It harmonizes and integrates the results in an ordered result list made available through a [GraphQL](https://graphql.org/) API. The querying and collection of data always takes place in realtime, no data is collected in advance. 
 
