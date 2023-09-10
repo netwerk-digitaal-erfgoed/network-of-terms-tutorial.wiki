@@ -54,7 +54,7 @@ WHERE {
   BIND( IF( BOUND( ?placeOfDeath ), CONCAT( ?s4," (", ?placeOfDeath, ") " ), ?s4 ) as ?scopeNote ) 
 } limit 1000
 ```
-Normally we use a `?query` variable as a place holder in the SPARQL queries, this will be replaced by the actual search term during run time. When you past this query in the SPARQL editor and replace `?query` variable with an actual string you want to search for and it you should come back with valid results. 
+Normally we use a `?query` variable as a place holder in the SPARQL queries, this will be replaced by the actual search term during run time. When you paste this query in the SPARQL editor and replace `?query` variable with an actual string you want to search for and it you should come back with valid results. 
 
 In this case we use a special flavor of the `?query` variable called `?virtuosoQuery`. This was needed to handle multi word search phrases in a more intelligent way by wrapping each word in quotes and join them with and boolean AND clause. This was necessary because the default text:query provided by the SPARQL endpoint use OR logic when searching for multiple terms. 
 
