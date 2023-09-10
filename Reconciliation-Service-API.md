@@ -39,10 +39,9 @@ The Reconciliation endpoint can be used in tools like OpenRefine.
 ### Demonstration with OpenRefine
 The following screenshots show a reconcile process with the data source show above in OpenRefine executed on a list of composers extracted from Wikidata (also available in the `examples` directory of this tutorial).
 
-* load [this sample dataset](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/blob/main/examples/sample-list-of-composers-from-wikidata.csv) in OpenRefine and start a new project
-* select the "reconcile/start reconciling..." option in the itemLabel column
-* choose the option "add standard service"
-* add the Reconciliation Service endpoint URL found in the result set above
+* load the example dataset via the URL `https://raw.githubusercontent.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/main/examples/sample-list-of-composers-from-wikidata.csv` in OpenRefine and start a new project
+* select the "Reconcile > Start reconciling..." option in the itemLabel column
+* choose the option "Add standard service" and add the Reconciliation Service endpoint URL found in the result set above (this configuration step is only needed once per source)
 
 ![afbeelding](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/assets/8688107/f8ece343-3956-480d-869e-207aaa8cfa18)
 
