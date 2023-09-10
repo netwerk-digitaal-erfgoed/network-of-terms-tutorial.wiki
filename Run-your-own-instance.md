@@ -14,7 +14,7 @@ git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial.
 # use the Tutorial directory a starting point for the next steps
 cd network-of-terms-tutorial
 ```
-Once you have a Node or Docker Compose environment available follow the instructions in the next sections:
+Once you have a **Node environment** or **Docker Compose environment** available follow the appropriate instructions in the next sections:
 
 * [Running the GraphQL API](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-GraphQL-API)
 * [Running the Demonstrator](https://github.com/netwerk-digitaal-erfgoed/network-of-terms-tutorial/wiki/Running-the-Demonstrator)
