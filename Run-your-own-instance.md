@@ -1,7 +1,7 @@
 ### Introduction en requirements
 Running your own instance of the GraphQL API en Demonstrator is quite easy. It is the perfect way to get a better understanding of the flexibility and powerful capabilities of the Catalog.
 
-The easiest way to run the software locally is by directly running it in [Node](https://nodejs.org/en). A Node version 16.x or 18.x is required, **using Node version 20.x leads currently to errors**. If you are new to Node you should consider installing it through the Node Version Manager, see [detailed instructions in this article](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/). 
+The easiest way to run the software locally is by directly running it in [Node](https://nodejs.org/en). A Node version 16 or higher is required. If you are new to Node you should consider installing it through the Node Version Manager, see [detailed instructions in this article](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/). 
 
 It is also possible to run the software as containers using `docker compose`. See the instructions for setting this up on in [the official Docker Compose repository](https://github.com/docker/compose).
 
