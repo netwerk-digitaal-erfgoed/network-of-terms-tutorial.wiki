@@ -10,7 +10,7 @@ For performance reasons we strongly advices to use the full text search capabili
 
 So far we have found the following examples of that deploy full text search capabilities:
 
-* **GraphDB - Lucene FTS plugin (Deprecated)**
+* **GraphDB - Lucene FTS plugin (deprecated)**
 
 Used in Getty sparql endpoint serving AAT, GTN and others:
 
