@@ -44,7 +44,7 @@ npm run dev
 ``` 
 It takes a short while to start the server, when it is up you'll see a message that says `Server listening at http://0.0.0.0:3123`.
 
-**Work-around** for Windows users who don't get results when doing an GraphQL query:
+**Work-around** for Windows users who don't get results when doing an GraphQL query, set the following environment variable before you run `nmp run dev`:
 ```
 set CATALOG_PATH=../network-of-terms-catalog/catalog
 ```
