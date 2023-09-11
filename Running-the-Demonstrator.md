@@ -25,7 +25,7 @@ git clone https://github.com/netwerk-digitaal-erfgoed/network-of-terms-demo.git
 cd network-of-terms-demo
 
 # start the Docker image
-docker compose run --service-ports --rm node
+docker compose run --rm node
 ``` 
 It takes a short while to start the server, when it is up you a screen like this:
 
