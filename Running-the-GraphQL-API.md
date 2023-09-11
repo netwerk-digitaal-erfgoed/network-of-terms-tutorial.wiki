@@ -44,6 +44,11 @@ npm run dev
 ``` 
 It takes a short while to start the server, when it is up you'll see a message that says `Server listening at http://0.0.0.0:3123`.
 
+**Work-around** for Windows users who don't get results when doing an GraphQL query:
+```
+set CATALOG_PATH=../network-of-terms-catalog/catalog
+```
+
 Open your browser and go to [http://localhost:3123/](http://localhost:3123/), you should see the GraphQL Playground. You are now running the API on your local machine! 
 
 <html><div align="right"><a href="./Running-the-demonstrator">Next section</a></div></html>
