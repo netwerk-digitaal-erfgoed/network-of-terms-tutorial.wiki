@@ -72,9 +72,10 @@ The results depend on the full text index configuration, see for more details ht
 * **Wikidata**
 
 For Wikidata a special query service is offered 
+```
 bd:serviceParam mwapi:search ?query # title
 bd:serviceParam mwapi:srsearch ?query # fulltext
-
+```
 An example of the use of the search operators:
 ``` 
     SERVICE wikibase:mwapi {
