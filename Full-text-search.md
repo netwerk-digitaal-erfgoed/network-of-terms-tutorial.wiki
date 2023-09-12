@@ -23,7 +23,7 @@ Used in Getty sparql endpoint serving AAT, GTN and others:
 
 * **GraphDB - Lucene connector**:
 
-If the Lucene connector is configured the available index can be query as like this:
+If the Lucene connector is configured the available indexes can be listed in the following way:
 ```
 PREFIX luc: <http://www.ontotext.com/connectors/lucene#>
 SELECT ?cntUri ?cntStr {
@@ -33,7 +33,7 @@ SELECT ?cntUri ?cntStr {
 
 * **GraphDB - Elasticsearch connector**:
 
-If the Elasticsearch connector is configured the available indexes can be query as like this:
+If the Elasticsearch connector is configured the available indexes indexes can be listed in the following way:
 ```
 PREFIX elastic: <http://www.ontotext.com/connectors/elasticsearch#>
 SELECT ?cntUri ?cntStr {
@@ -41,7 +41,7 @@ SELECT ?cntUri ?cntStr {
 }
 ```
 
-Example on SemOpenAlex endpoint:
+Searching by using one of the indexes is shown in this example from the SemOpenAlex endpoint:
 ```
 ?search a elastic-index:semopenalex-authors ;
    elastic:query ?query ;
