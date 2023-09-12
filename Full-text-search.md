@@ -41,7 +41,7 @@ SELECT ?cntUri ?cntStr {
 }
 ```
 
-Searching by using one of the indexes is shown in this example from the SemOpenAlex endpoint:
+Searching by using one of the indexes is shown in this example from the [SemOpenAlex endpoint](https://semopenalex.org/sparql):
 ```
 ?search a elastic-index:semopenalex-authors ;
    elastic:query ?query ;
