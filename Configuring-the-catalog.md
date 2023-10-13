@@ -84,6 +84,9 @@ The definition of the `Dataset` consists of the following entries (the values co
       "@value": "INFORMATIVE DESCRIPTION OF THE DATA SOURCE FOR HUMAN REFERENCE"
     }
   ],
+  "inLanguage": [ 
+    "REQUIRED FIELD: LANGUAGE TAG OF THE LANGUAGE IN WHICH THE RESULTS ARE BEING RETURNED - NOTE: THIS IS DETERMINED BY THE QUERIES, THIS FIELD IS ONLY PASSED TO THE API OUTPUT FOR DOCUMENTATION PURPOSES"
+  ], 
   "distribution": [
     "DEFINITION OF THE DataDownload -- SEE NEXT SECTION"
   ]
