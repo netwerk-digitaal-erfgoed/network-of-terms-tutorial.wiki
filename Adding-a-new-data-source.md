@@ -104,6 +104,7 @@ Now we can describe the dataset itself, a good start is using the [dataset templ
       "@language": "en", "@value": "Differentiated Persons selected from Integrated Authority File (GND) maintained by the German National Library (DNB)"
     }
   ],
+  "inLanguage": ["de"],
   "distribution": [
     {
       "@id": "https://zbw.eu/beta/sparql/gnd/query#persons",
